@@ -2,7 +2,13 @@
 
 Code, pre-registrations and raw run logs for the paper
 **“Data-Free Continual Learning in a Spiking Network via Targeted Sleep Consolidation and Protection-Aware Normalization: A Pre-registered Evaluation”**
-by Khalid Khalid (King Faisal University). The paper is in [`paper/paper.pdf`](paper/paper.pdf).
+by Khalid Khalid (King Faisal University). Preprint on Zenodo: **https://doi.org/10.5281/zenodo.23779408** (all versions; v1 is
+10.5281/zenodo.23779409, CC BY 4.0). A copy of the paper is in [`paper/paper.pdf`](paper/paper.pdf).
+
+**How to cite**
+
+> Khalid, K. (2026). *Data-Free Continual Learning in a Spiking Network via Targeted Sleep Consolidation and Protection-Aware Normalization:
+> A Pre-registered Evaluation* [Preprint]. Zenodo. https://doi.org/10.5281/zenodo.23779408
 
 A small, biologically constrained spiking network (LIF neurons, Dale’s principle, triplet STDP) learns a sequence of lessons and stores **no training data**.
 After each lesson, an offline “sleep” phase consolidates only the synapses leaving each stored memory’s input cells, and a **protection-aware synaptic
