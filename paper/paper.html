@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Data-Free Continual Learning in a Spiking Network — Khalid Khalid</title>
+<style>
+  @page { size: A4; margin: 20mm 19mm 20mm 19mm; }
+  body { font-family: "Times New Roman", Times, serif; font-size: 10.6pt; line-height: 1.38; color: #000; max-width: 172mm; margin: 0 auto; text-align: justify; hyphens: auto; }
+  h1 { font-size: 16pt; text-align: center; margin: 0 0 6pt; line-height: 1.2; }
+  .author { text-align: center; font-size: 11pt; margin-bottom: 2pt; }
+  .affil { text-align: center; font-size: 9.5pt; font-style: italic; margin-bottom: 10pt; }
+  .abstract { border-top: 1px solid #000; border-bottom: 1px solid #000; padding: 6pt 0; margin: 8pt 0 10pt; font-size: 9.8pt; }
+  .abstract b:first-child { display: block; text-align: center; margin-bottom: 3pt; }
+  .kw { font-size: 9.4pt; margin-bottom: 8pt; }
+  h2 { font-size: 11.6pt; margin: 12pt 0 4pt; }
+  h3 { font-size: 10.6pt; margin: 8pt 0 3pt; font-style: italic; }
+  p { margin: 0 0 5pt; }
+  table { border-collapse: collapse; margin: 6pt auto 4pt; font-size: 9.2pt; }
+  th, td { padding: 2pt 6pt; text-align: center; }
+  thead th { border-top: 1.2px solid #000; border-bottom: 0.8px solid #000; }
+  tbody tr:last-child td { border-bottom: 1.2px solid #000; }
+  td.l, th.l { text-align: left; }
+  .cap { font-size: 9.2pt; margin: 2pt 0 10pt; text-align: justify; }
+  .eq { text-align: center; margin: 5pt 0; font-style: italic; }
+  figure { margin: 8pt 0; page-break-inside: avoid; }
+  figure img { width: 100%; }
+  table, .cap { page-break-inside: avoid; }
+  ol.refs { font-size: 9pt; padding-left: 18pt; }
+  ol.refs li { margin-bottom: 2pt; }
+  .stmt { font-size: 9.6pt; }
+  sup { font-size: 7pt; }
+</style>
+</head>
+<body>
+
+<h1>Data-Free Continual Learning in a Spiking Network via Targeted Sleep Consolidation and Protection-Aware Normalization: A Pre-registered Evaluation</h1>
+<div class="author">Khalid Khalid</div>
+<div class="affil">[College], King Faisal University, Al-Ahsa, Saudi Arabia · Correspondence: [author e-mail]</div>
+
+<div class="abstract"><b>Abstract</b>
+Neural networks forget earlier tasks when trained on new ones. Regularization methods such as Elastic Weight Consolidation (EWC) reduce forgetting at the cost of plasticity, and replay methods store past data. We study a brain-inspired spiking network that learns a sequence of lessons with spike-timing-dependent plasticity and stores <i>no training data</i>. After each lesson an offline “sleep” phase consolidates only the synapses leaving each stored memory’s input cells, and a <i>protection-aware</i> synaptic normalization excludes the protected part of every synapse from competition. Every confirmatory hypothesis was pre-registered in version control and tested on held-out random seeds. On five sequential digit pairs of MNIST, the method reached 54.7% ten-class accuracy versus 36.4% for EWC whose strength was tuned on MNIST itself (+18.3 points, 10/10 seeds); the advantage held under ten random task orders (+17.1, 10/10) and for a variant that selects memories from lesson activity without labels. Removing protection-aware normalization alone reduced accuracy by 22.1 points. On Fashion-MNIST, with no re-tuning of our method, the advantage over a re-tuned EWC persisted but was much smaller (+4.5 points, 9/10 seeds), and the label-free variant was the best method (51.6%). Absolute accuracy remains below a raw-pixel nearest-class-mean reference (73.5% and 62.2%), so our claims concern the relative behaviour of sequential learners under identical constraints. We report negative results, including an apparent theta-rhythm benefit that a matched control traced to extra learning time.
+</div>
+<div class="kw"><b>Keywords:</b> continual learning; catastrophic forgetting; spiking neural networks; synaptic normalization; sleep consolidation; pre-registration.</div>
+
+<h2>1. Introduction</h2>
+<p>Systems that keep learning after deployment face catastrophic forgetting: new learning overwrites old knowledge [1, 25]. Two families of remedies dominate. Regularization methods (EWC, SI, MAS) estimate the importance of each weight and penalize changes to important ones [1–4]; they reduce forgetting but progressively freeze the network. Replay methods interleave stored past samples with new data [5, 6]; they are strong but require keeping raw data, with memory and privacy costs. Biological brains appear to do neither: they consolidate memories offline during sleep [11–13] and keep synaptic strengths in balance through homeostatic scaling [8].</p>
+<p>We ask whether a small, biologically constrained spiking network can retain old lessons and keep learning new ones <i>without storing any training data</i>, and we evaluate this with an unusually strict protocol: every confirmatory hypothesis was written and committed to version control before the run, tested on random seeds never used during development, corrected for multiple comparisons, and reported whether or not it supported the method [22]. Our contributions are:</p>
+<p>(i) <b>Protection-aware normalization</b>: a multiplicative synaptic normalization in which the consolidated part of each synapse is held fixed and only the free part competes for the neuron’s incoming-weight budget. In our searches we did not find this specific exclusion described explicitly; closely related ideas exist (Section 2).<br>
+(ii) <b>Targeted sleep consolidation</b>: after each lesson, protection is raised only on recently potentiated synapses leaving the input cells of stored memories.<br>
+(iii) A <b>pre-registered evaluation</b> across two image datasets with re-tuned baselines, random task orders, label-free memory selection, ablations and a full list of negative results.</p>
+
+<h2>2. Related work</h2>
+<p><b>Regularization.</b> EWC [1], Synaptic Intelligence [2], Memory Aware Synapses [3] and online EWC [4] protect important weights. Our EWC baseline follows the online formulation with a local, activity-based importance because our network has no loss gradient. <b>Replay.</b> Experience replay [5] and generative or brain-inspired replay [6] are strong baselines in deep networks. <b>Spiking continual learning.</b> TACOS [14] combines metaplasticity and consolidation in a spiking network; CoLaNET [16] uses local rules; CLP-SNN [15] demonstrates rehearsal-free continual learning on neuromorphic hardware (Intel Loihi 2 [23]) and is ahead of this work on hardware efficiency. <b>Sleep.</b> Sleep-like unsupervised replay reduces forgetting in artificial [11] and spiking networks [12]; synaptic homeostasis during sleep is a long-standing hypothesis [13]. <b>Normalization.</b> Synaptic scaling [8] and weight normalization in STDP networks [9] keep activity stable; our contribution is to exclude the protected component from it. <b>Growth.</b> Capacity-gated recruitment of new units is anticipated by adaptive resonance theory [24]; we treat our growth rule as auxiliary.</p>
+
+<h2>3. Model</h2>
+<p><b>Substrate.</b> Leaky integrate-and-fire neurons, 80% excitatory and 20% inhibitory with Dale’s principle enforced, organized into seven functional regions linked by projections; background Poisson input of 800 Hz. For the image experiments the thalamus has 245 neurons (196 excitatory, one per pixel of a 14×14 image) and the sensory cortex 250 (200 excitatory). Learning uses triplet STDP with the visual-cortex parameters of Pfister and Gerstner [7], plus multiplicative normalization of each neuron’s incoming excitatory weights every 100 ms of simulated time.</p>
+<p><b>Protection-aware normalization.</b> Each excitatory–excitatory synapse <i>w<sub>ij</sub></i> carries a protection level <i>C<sub>ij</sub></i> ∈ [0, 1]. For neuron <i>i</i> with target incoming sum <i>T<sub>i</sub></i>, let <i>P<sub>i</sub></i> = Σ<sub>j</sub> <i>C<sub>ij</sub>w<sub>ij</sub></i> (protected part) and <i>F<sub>i</sub></i> = Σ<sub>j</sub> (1 − <i>C<sub>ij</sub></i>)<i>w<sub>ij</sub></i> (free part). Normalization applies</p>
+<p class="eq">s<sub>i</sub> = max(T<sub>i</sub> − P<sub>i</sub>, 0) / F<sub>i</sub>, &nbsp;&nbsp;&nbsp; w<sub>ij</sub> ← clip( w<sub>ij</sub> · [ C<sub>ij</sub> + (1 − C<sub>ij</sub>) s<sub>i</sub> ], 0, w<sub>max</sub> ),</p>
+<p>so the protected part never enters the competition. <i>T<sub>i</sub></i> is the initial incoming sum and increases by the initial weight of any newly added synapse, so growth does not draw on the protected budget. Standard normalization is the special case <i>C</i> = 0.</p>
+<p><b>Targeted sleep consolidation.</b> A synaptic tag records how much each weight grew since the last sleep [10]. After each lesson, every stored memory (a set of input cells) is replayed at reduced intensity (5 cycles of 50 ms at 1000 Hz, separated by 100 ms; background reduced to 80%), then protection is raised on tagged synapses leaving that memory’s cells: <i>C<sub>ij</sub></i> ← max(<i>C<sub>ij</sub></i>, ℓ · min(1, tag<sub>ij</sub>/0.3 mV)), with ℓ = 0.95 for important (“core”) memories. Protection never decreases. Weak unprotected synapses (&lt; 0.02 mV) are pruned and tags are reset. Memories are never deleted.</p>
+<p><b>Memory definition.</b> In the main (“label-defined”) version, each class in a lesson contributes one memory: the 20 brightest pixels of that class’s mean training image. Because this uses class labels, we also test two <b>label-free</b> versions in which one memory per lesson is selected from the thalamic spike counts recorded while the lesson’s images are shown: (a) the 40 <i>most active</i> cells; (b) the 40 <i>most discriminative</i> cells, scored by the excess variance of per-image spike counts (variance minus mean), i.e. cells that fire for some images of the lesson but not others.</p>
+<p><b>Auxiliary mechanisms.</b> A capacity-gated growth rule adds neurons to a region when its mean protected-weight fraction exceeds a threshold, and every neuron carries a provenance record (lesson, time, region, reason). Growth was never triggered in the image experiments reported here; we do not attribute any result to it.</p>
+
+<h2>4. Experimental protocol</h2>
+<p><b>Tasks.</b> MNIST [19] and Fashion-MNIST [20], average-pooled to 14×14 and scaled to [0, 1]. Five lessons are presented in sequence, each containing two classes (fixed order (0,1), (2,3), …, (8,9) unless stated; random orders in Section 5.4). Each lesson shows 40 training images per class, each for 100 ms as Poisson input (up to 2000 Hz, proportional to intensity) with elevated learning rate, followed by 50 ms of rest. After each lesson our method sleeps; baselines idle for 1500 ms.</p>
+<p><b>Readout and metric.</b> The same readout is used for every method: a cosine nearest-class-mean classifier on cortical spike-count responses, calibrated at the end with 10 held-out labelled images per class; the metric is ten-class accuracy on 30 test images per class. The calibration images are a measurement instrument shared by all methods; “data-free” refers to the learning process, which retains no training images.</p>
+<p><b>Baselines</b> (adapted to an unsupervised spiking network). <i>EWC</i>: importance accumulated from the mean outer product of pre- and post-synaptic rates during each lesson (MAS-like [3]), normalized to a maximum of 1; every millisecond each weight is pulled toward its anchor by min(1, λ·importance). λ was tuned on separate development seeds for each dataset with a pre-registered automatic rule (highest mean accuracy; ties to the smaller λ). <i>Replay-N</i>: a reservoir of N stored raw training images interleaved with each new lesson (N = 60, 200 and 400, the latter being all training images). <i>No sleep</i>: our network without sleep, protection or growth.</p>
+<p><b>Statistics and pre-registration.</b> Each hypothesis compares paired runs on the same seeds (10 seeds for image tasks, 10–20 for synthetic tasks) with a two-sided paired t-test and an exact sign-flip permutation test, 95% confidence intervals and the paired effect size d<sub>z</sub>; p-values are Holm-corrected [21] within each pre-registered family, and a hypothesis is supported only if p<sub>Holm</sub> &lt; 0.05 in the registered direction. With 10 seeds the smallest attainable sign-flip p-value is 0.002. Hypotheses, seeds, decision rules and analysis code were committed before each confirmatory run (Appendix A). Simulations are deterministic given the seed (Python 3.14, NumPy 2.5).</p>
+
+<h2>5. Results</h2>
+<h3>5.1 Synthetic spike-pattern lessons</h3>
+<p>On eight sequential synthetic pattern lessons, sleep with strong protection raised retention of the first lesson from 12% (no sleep) to 66% (seeds 11–20, p = 3.7×10<sup>−6</sup>). Isolating protection-aware normalization on a separate pattern task increased early-lesson retention from 3.23 to 10.73 Hz of selectivity (+7.50, d<sub>z</sub> = 2.16, p<sub>Holm</sub> = 0.0002) with no cost to learning new lessons (p = 0.90; seeds 121–130), and a later independent replication found +7.24 Hz (d<sub>z</sub> = 2.45, p<sub>Holm</sub> = 1.2×10<sup>−8</sup>; seeds 201–220). The behaviour was preserved when the network was scaled from 700 to about one million neurons (retention ≈ 62% with sleep versus ≈ 14% without).</p>
+
+<h3>5.2 Sequential MNIST: comparison with baselines</h3>
+<p>Table 1 lists every confirmatory comparison on MNIST. Across six independent sets of held-out seeds the method stayed between 53.5% and 56.4%, EWC between 35.5% and 37.1%, and replay between 24.8% and 27.6%. When λ was tuned on MNIST itself (development seeds 5–7; λ ∈ {10<sup>−4</sup>, …, 1}), the best value gave 38.2% on development seeds versus 38.0% for the λ = 0.01 used previously, confirming that earlier comparisons were not biased against EWC. On fresh seeds the method exceeded tuned EWC by 18.3 points (Table 2, F1).</p>
+
+<table>
+<thead><tr><th class="l">Seeds (experiment)</th><th>Ours</th><th>EWC</th><th>Replay-60</th><th>No sleep</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td class="l">21–30</td><td>56.4</td><td>36.1</td><td>—</td><td>26.4</td><td>first confirmation</td></tr>
+<tr><td class="l">61–70</td><td>53.5 ± 1.9</td><td>35.5 ± 3.2</td><td>26.0 ± 2.3</td><td>26.5 ± 2.4</td><td>replay-20: 25.5 ± 4.2</td></tr>
+<tr><td class="l">201–210</td><td>53.6 ± 4.1</td><td>36.6 ± 4.0</td><td>24.8 ± 4.6</td><td>—</td><td></td></tr>
+<tr><td class="l">221–230</td><td>55.5 ± 3.0</td><td>36.2 ± 4.5</td><td>27.6 ± 3.8</td><td>27.8 ± 3.5</td><td></td></tr>
+<tr><td class="l">241–250</td><td>54.7 ± 4.5</td><td>36.4 ± 2.2*</td><td>26.1 ± 2.0</td><td>—</td><td>*λ tuned on MNIST</td></tr>
+<tr><td class="l">251–260 (random orders)</td><td>54.2 ± 5.0</td><td>37.1 ± 3.6*</td><td>25.9 ± 2.5</td><td>—</td><td>Section 5.4</td></tr>
+</tbody></table>
+<div class="cap"><b>Table 1.</b> Ten-class accuracy (%) on sequential MNIST, mean ± s.d. over 10 held-out seeds per row, from six separately pre-registered experiments. Our method stores no training images; Replay-60 stores 60.</div>
+
+<p><b>Replay storage.</b> Giving replay 60, 200 or all 400 training images left accuracy flat (26.1%, 26.7%, 25.3%; 400 vs 60: −0.8 points, p<sub>Holm</sub> = 1), approximately the no-sleep level. In our unsupervised spiking network, re-presenting raw images does not prevent forgetting; replay is therefore a weak baseline <i>here</i>, and EWC is the more informative comparison. This should not be read as a statement about replay in deep networks.</p>
+
+<figure><img src="fig1_accuracy.svg" alt="Figure 1"><div class="cap"><b>Figure 1.</b> Final ten-class accuracy (mean ± s.d., 10 held-out seeds) in the three most recent pre-registered experiments. Dashed red line: raw-pixel nearest-class-mean reference with no learning. Generated directly from the saved run logs.</div></figure>
+
+<table>
+<thead><tr><th class="l">Hypothesis (seeds)</th><th>Difference [95% CI]</th><th>d<sub>z</sub></th><th>p<sub>Holm</sub></th><th>Seeds &gt; 0</th></tr></thead>
+<tbody>
+<tr><td class="l">F1 ours &gt; tuned EWC, MNIST (241–250)</td><td>+18.3 [15.0, 21.7]</td><td>3.89</td><td>6.2×10<sup>−7</sup></td><td>10/10</td></tr>
+<tr><td class="l">F2 ours &gt; Replay-200 (241–250)</td><td>+28.1 [24.3, 31.8]</td><td>5.37</td><td>7.6×10<sup>−8</sup></td><td>10/10</td></tr>
+<tr><td class="l">F3 ours &gt; Replay-400, all data (241–250)</td><td>+29.4 [27.4, 31.4]</td><td>10.6</td><td>2.7×10<sup>−10</sup></td><td>10/10</td></tr>
+<tr><td class="l">O1 ours &gt; tuned EWC, random orders (251–260)</td><td>+17.1 [12.7, 21.5]</td><td>2.80</td><td>1.9×10<sup>−5</sup></td><td>10/10</td></tr>
+<tr><td class="l">O3 label-free &gt; tuned EWC, random orders (251–260)</td><td>+10.6 [6.0, 15.1]</td><td>1.65</td><td>5.5×10<sup>−4</sup></td><td>10/10</td></tr>
+<tr><td class="l">G1 ours &gt; tuned EWC, Fashion-MNIST (261–270)</td><td>+4.5 [1.5, 7.5]</td><td>1.08</td><td>0.0076</td><td>9/10</td></tr>
+<tr><td class="l">G2 ours &gt; Replay-60, Fashion-MNIST (261–270)</td><td>+16.3 [13.6, 19.0]</td><td>4.39</td><td>6.7×10<sup>−7</sup></td><td>10/10</td></tr>
+<tr><td class="l">G3 ours &gt; no sleep, Fashion-MNIST (261–270)</td><td>+14.4 [11.3, 17.4]</td><td>3.37</td><td>4.2×10<sup>−6</sup></td><td>10/10</td></tr>
+</tbody></table>
+<div class="cap"><b>Table 2.</b> Primary pre-registered hypotheses of the three most recent experiments (accuracy points). Each row was a primary hypothesis in its family; Holm correction within family.</div>
+
+<h3>5.3 Source of the advantage (ablation)</h3>
+<p>A pre-registered ablation on MNIST (seeds 31–40) identified two essential components (Table 3). Replacing protection-aware normalization by standard normalization reduced accuracy from 55.7% to 33.6% (−22.1 points [18.6, 25.5], p<sub>Holm</sub> = 4.9×10<sup>−7</sup>, 10/10 seeds), to the level of EWC. Protecting all tagged synapses instead of only those leaving memory input cells reduced accuracy to 27.0%. Removing replay during sleep had no reliable effect (−1.4 points [−3.2, +0.4], p = 0.11), so the benefit of sleep in this model comes from targeted consolidation, not from replay.</p>
+<table>
+<thead><tr><th class="l">Variant (seeds 31–40)</th><th>Accuracy (%)</th></tr></thead>
+<tbody>
+<tr><td class="l">Full method</td><td>55.7</td></tr>
+<tr><td class="l">Without replay during sleep</td><td>57.1</td></tr>
+<tr><td class="l">Standard (not protection-aware) normalization</td><td>33.6</td></tr>
+<tr><td class="l">Protect all tagged synapses (no memory targeting)</td><td>27.0</td></tr>
+<tr><td class="l">EWC (λ = 0.01)</td><td>35.1</td></tr>
+<tr><td class="l">Raw-pixel nearest-class-mean (no learning)</td><td>73.9</td></tr>
+</tbody></table>
+<div class="cap"><b>Table 3.</b> Ablation on sequential MNIST.</div>
+
+<h3>5.4 Robustness to task order</h3>
+<p>All earlier results used the fixed order (0,1), (2,3), …. With a different random pairing and order of the ten digits for each seed (seeds 251–260), results were essentially unchanged (Table 1, last row): the method exceeded tuned EWC on all ten orders (Table 2, O1; Figure 2).</p>
+
+<figure><img src="fig2_paired.svg" alt="Figure 2"><div class="cap"><b>Figure 2.</b> Paired per-seed differences between our method and tuned EWC. Each dot is one held-out seed; the vertical bar is the mean.</div></figure>
+
+<h3>5.5 Is the advantage due to labels?</h3>
+<p>Label-defined memories give our method information that the baselines never use. Defining one memory per lesson from the 40 most active input cells, with no class information, still beat every baseline on MNIST (46.9% vs EWC 36.2%, 10/10, seeds 221–230; and 47.6% vs tuned EWC 37.1% under random orders), but labels added 8.7 points (95% CI 6.7–10.6). A pre-registered 2×2 experiment (seeds 231–240) located the source of this gap: giving the label-free variant a sleep as long as the labelled one had no effect (+0.2 points, p = 0.82), whereas selecting the most discriminative cells instead of the most active raised accuracy by 4.7 points (p<sub>Holm</sub> = 0.039, 9/10), leaving a gap of 4.1 points (95% CI 2.4–5.9). The discriminative cells barely overlapped the most active ones (Jaccard index 0.03).</p>
+
+<h3>5.6 A second dataset: Fashion-MNIST</h3>
+<p>With no change to our method and EWC re-tuned on Fashion-MNIST (best λ = 0.01), all three primary hypotheses held (Table 2, G1–G3): 46.7% for our method, 42.2% for EWC, 30.4% for Replay-60 and 32.4% without sleep. The margin over EWC was much smaller than on MNIST (+4.5 vs +18.3 points) and one of ten seeds favoured EWC. In a secondary analysis the label-free “most discriminative” variant was the best method (51.6%), above both EWC (+9.3, 10/10) and the label-defined version (+4.8, p<sub>Holm</sub> = 0.008). A plausible explanation, not tested here, is that class-mean images of garments (shirt, pullover, coat) share their brightest pixels, so label-defined memories protect non-discriminative cells. This secondary result needs its own confirmatory test.</p>
+
+<h3>5.7 Negative and null results</h3>
+<p>We report all pre-registered outcomes that did not support our hypotheses: (i) neither the birth order of neurons, nor the age of a neuron, nor a maturation window for new neurons predicted or improved retention (three null results); (ii) separating overlapping patterns into alternating theta-like phases appeared to reduce interference, but a pre-registered time-matched control showed the benefit came from extra learning and rest time, so we withdrew the claim; distributed rest (a known spacing effect [17, 18]) was confirmed instead; (iii) a rest variant without STDP that was best in an isolated two-lesson test reduced retention in the full pipeline (11.3 → 6.3 Hz); (iv) on a network-intrusion dataset (UNSW-NB15) no advantage appeared because little forgetting occurred; (v) an energy-oriented variant without sleep activity saved only 6% of synaptic operations.</p>
+
+<h2>6. Discussion and limitations</h2>
+<p>A single, specific change to synaptic normalization — keeping the consolidated part of each synapse out of the competition — accounts for most of the method’s advantage over EWC in this network, and the advantage survives tuning of the baseline, random task orders, removal of label information and a change of dataset. We emphasise the following limitations. <b>(1) Absolute accuracy is low.</b> A raw-pixel nearest-class-mean classifier with no learning reaches about 73.5% (MNIST) and 62.2% (Fashion-MNIST); our unsupervised spiking representation, trained on 40 images per class, loses information relative to raw input. Our claims concern the relative behaviour of sequential learners under identical constraints, not state-of-the-art accuracy. <b>(2) Dataset dependence.</b> The margin over EWC was +18 points on MNIST but +4.5 on Fashion-MNIST. <b>(3) Adapted baselines.</b> EWC and replay were adapted to an unsupervised spiking network (local importance; no gradients or labels in replay); we do not compare with deep continual-learning methods, which target a different model class. <b>(4) Simulation only.</b> No neuromorphic hardware was used; hardware-validated systems such as CLP-SNN [15] are ahead on energy. <b>(5) Scope.</b> Small networks, 14×14 images, two-class lessons and ten seeds per comparison. <b>(6) Pre-registration timing.</b> All confirmatory runs reported here had their pre-registration committed before their results, except the synthetic isolation of protection-aware normalization (seeds 121–130), whose pre-registration was committed together with its results; its independent replication (seeds 201–220) was committed in advance. <b>(7) Novelty.</b> We did not find protection-aware normalization described explicitly, but this is not proof that it is new.</p>
+
+<h2>7. Conclusion</h2>
+<p>A spiking network that consolidates memory-specific synapses during sleep and excludes their protected part from synaptic normalization learned sequential image lessons with less forgetting than a tuned EWC baseline, while storing no training data, in two datasets and under a pre-registered protocol that also exposed several of our own false leads. Future work includes a confirmatory test of label-free discriminative memory selection, richer representations to close the gap to raw-pixel references, comparison with more baselines, and evaluation on neuromorphic hardware.</p>
+
+<h2>Statements</h2>
+<p class="stmt"><b>Use of AI tools.</b> The author used an AI research assistant (Claude, Anthropic) throughout this work: for literature search, for proposing specific technical mechanisms — including protection-aware normalization — in response to the author’s goals, for writing the simulation code, for designing and running the experiments, and for drafting the manuscript. The author defined the research vision (a brain-inspired learner that grows with lessons and never deletes its memories), set the research questions, made all decisions on which directions to pursue or abandon, reviewed and accepted the results, and takes full responsibility for the content.<br>
+<b>Data and code availability.</b> MNIST and Fashion-MNIST are publicly available. The simulation code, pre-registration files, per-run logs and analysis scripts are available from the author on reasonable request.<br>
+<b>Competing interests.</b> None. <b>Funding.</b> None.</p>
+
+<h2>Appendix A. Pre-registration log</h2>
+<table>
+<thead><tr><th class="l">Experiment</th><th>Seeds</th><th>Pre-registration commit</th><th>Results commit</th></tr></thead>
+<tbody>
+<tr><td class="l">Synthetic retention</td><td>11–20</td><td>367371a</td><td>db73510</td></tr>
+<tr><td class="l">MNIST vs EWC</td><td>21–30</td><td>52366e9</td><td>65f7d7f</td></tr>
+<tr><td class="l">Ablation</td><td>31–40</td><td>aaeebd5</td><td>c23bd5f</td></tr>
+<tr><td class="l">MNIST vs replay</td><td>61–70</td><td>58702a6</td><td>58063ae</td></tr>
+<tr><td class="l">Normalization isolation (synthetic)</td><td>121–130</td><td colspan="2">8b7cf03 (same commit; see limitation 6)</td></tr>
+<tr><td class="l">Rest variant + replication</td><td>201–220</td><td>ac916ee</td><td>0d0f857</td></tr>
+<tr><td class="l">Label-free memories</td><td>221–230</td><td>56b937b</td><td>db343f4</td></tr>
+<tr><td class="l">Source of the label gap</td><td>231–240</td><td>84794d7</td><td>5cb6883</td></tr>
+<tr><td class="l">Tuned EWC, replay storage</td><td>241–250</td><td>a7b0eb3</td><td>69b4c8b</td></tr>
+<tr><td class="l">Random task orders</td><td>251–260</td><td>0170c30</td><td>73540c9</td></tr>
+<tr><td class="l">Fashion-MNIST</td><td>261–270</td><td>53ca942</td><td>0e78b83</td></tr>
+</tbody></table>
+<div class="cap">Commit identifiers in the author’s version-controlled repository. Version-control timestamps are recorded by the author’s machine.</div>
+
+<h2>References</h2>
+<ol class="refs">
+<li>J. Kirkpatrick et al. Overcoming catastrophic forgetting in neural networks. <i>PNAS</i> 114(13):3521–3526, 2017.</li>
+<li>F. Zenke, B. Poole, S. Ganguli. Continual learning through synaptic intelligence. <i>ICML</i>, 2017.</li>
+<li>R. Aljundi et al. Memory aware synapses: learning what (not) to forget. <i>ECCV</i>, 2018.</li>
+<li>J. Schwarz et al. Progress &amp; compress: a scalable framework for continual learning. <i>ICML</i>, 2018.</li>
+<li>D. Rolnick et al. Experience replay for continual learning. <i>NeurIPS</i>, 2019.</li>
+<li>G. M. van de Ven, H. T. Siegelmann, A. S. Tolias. Brain-inspired replay for continual learning with artificial neural networks. <i>Nature Communications</i> 11:4069, 2020.</li>
+<li>J.-P. Pfister, W. Gerstner. Triplets of spikes in a model of spike timing-dependent plasticity. <i>Journal of Neuroscience</i> 26(38):9673–9682, 2006.</li>
+<li>G. G. Turrigiano et al. Activity-dependent scaling of quantal amplitude in neocortical neurons. <i>Nature</i> 391:892–896, 1998.</li>
+<li>P. U. Diehl, M. Cook. Unsupervised learning of digit recognition using spike-timing-dependent plasticity. <i>Frontiers in Computational Neuroscience</i> 9:99, 2015.</li>
+<li>U. Frey, R. G. M. Morris. Synaptic tagging and long-term potentiation. <i>Nature</i> 385:533–536, 1997.</li>
+<li>T. Tadros, G. P. Krishnan, R. Ramyaa, M. Bazhenov. Sleep-like unsupervised replay reduces catastrophic forgetting in artificial neural networks. <i>Nature Communications</i> 13:7742, 2022.</li>
+<li>R. Golden, J. E. Delanois, P. Sanda, M. Bazhenov. Sleep prevents catastrophic forgetting in spiking neural networks by forming a joint synaptic weight representation. <i>PLoS Computational Biology</i> 18(11):e1010628, 2022.</li>
+<li>G. Tononi, C. Cirelli. Sleep and the price of plasticity. <i>Neuron</i> 81(1):12–34, 2014.</li>
+<li>TACOS: task agnostic continual learning in spiking neural networks. arXiv:2409.00021, 2024.</li>
+<li>CLP-SNN: rehearsal-free continual learning with spiking networks on Intel Loihi 2. arXiv:2511.01553, 2025.</li>
+<li>CoLaNET: continual learning in spiking networks with local rules. arXiv:2506.17169, 2025.</li>
+<li>E. A. Kramár et al. Synaptic evidence for the efficacy of spaced learning. <i>PNAS</i> 109(13):5121–5126, 2012.</li>
+<li>P. Smolen, Y. Zhang, J. H. Byrne. The right time to learn: mechanisms and optimization of spaced learning. <i>Nature Reviews Neuroscience</i> 17:77–88, 2016.</li>
+<li>Y. LeCun, L. Bottou, Y. Bengio, P. Haffner. Gradient-based learning applied to document recognition. <i>Proceedings of the IEEE</i> 86(11):2278–2324, 1998.</li>
+<li>H. Xiao, K. Rasul, R. Vollgraf. Fashion-MNIST: a novel image dataset for benchmarking machine learning algorithms. arXiv:1708.07747, 2017.</li>
+<li>S. Holm. A simple sequentially rejective multiple test procedure. <i>Scandinavian Journal of Statistics</i> 6(2):65–70, 1979.</li>
+<li>B. A. Nosek et al. The preregistration revolution. <i>PNAS</i> 115(11):2600–2606, 2018.</li>
+<li>M. Davies et al. Loihi: a neuromorphic manycore processor with on-chip learning. <i>IEEE Micro</i> 38(1):82–99, 2018.</li>
+<li>G. A. Carpenter, S. Grossberg. A massively parallel architecture for a self-organizing neural pattern recognition machine. <i>Computer Vision, Graphics, and Image Processing</i> 37:54–115, 1987.</li>
+<li>G. I. Parisi et al. Continual lifelong learning with neural networks: a review. <i>Neural Networks</i> 113:54–71, 2019.</li>
+</ol>
+</body>
+</html>

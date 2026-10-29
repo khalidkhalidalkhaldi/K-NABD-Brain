@@ -1,0 +1,67 @@
+{
+  "experiment": "phase17_label_free_gap",
+  "prereg": "docs/PHASE17_PREREG.md",
+  "conditions": [
+    "ours_labels",
+    "act_top",
+    "act_top_split",
+    "act_disc",
+    "act_disc_split"
+  ],
+  "n_cells": 40,
+  "noninferiority_margin": 0.05,
+  "seeds": [
+    4
+  ],
+  "dale_all": true,
+  "summary": {
+    "ours_labels": {
+      "acc_all_final": 0.5833333333333334,
+      "sd": 0.0,
+      "acc_01_final": 0.9833333333333333,
+      "sleep_steps": 22500.0,
+      "n": 1
+    },
+    "act_top": {
+      "acc_all_final": 0.5,
+      "sd": 0.0,
+      "acc_01_final": 0.9833333333333333,
+      "sleep_steps": 11250.0,
+      "n": 1,
+      "jaccard_vs_labels": 0.2852,
+      "jaccard_vs_top": 1.0
+    },
+    "act_top_split": {
+      "acc_all_final": 0.49,
+      "sd": 0.0,
+      "acc_01_final": 0.95,
+      "sleep_steps": 22500.0,
+      "n": 1,
+      "jaccard_vs_labels": 0.2986,
+      "jaccard_vs_top": 1.0
+    },
+    "act_disc": {
+      "acc_all_final": 0.51,
+      "sd": 0.0,
+      "acc_01_final": 1.0,
+      "sleep_steps": 11250.0,
+      "n": 1,
+      "jaccard_vs_labels": 0.1952,
+      "jaccard_vs_top": 0.0318
+    },
+    "act_disc_split": {
+      "acc_all_final": 0.48,
+      "sd": 0.0,
+      "acc_01_final": 1.0,
+      "sleep_steps": 22500.0,
+      "n": 1,
+      "jaccard_vs_labels": 0.18819999999999998,
+      "jaccard_vs_top": 0.0208
+    }
+  },
+  "primary": {},
+  "secondary": {},
+  "runtime_s": 907.6,
+  "python": "3.14.6",
+  "numpy": "2.5.3"
+}

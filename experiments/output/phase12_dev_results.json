@@ -1,0 +1,199 @@
+{
+  "experiment": "phase12_theta_generalization",
+  "prereg": "docs/PHASE12_PREREG.md",
+  "pattern_size": 20,
+  "ctrl": [
+    60,
+    79
+  ],
+  "tasks": {
+    "ov0": [
+      2,
+      0
+    ],
+    "ov4": [
+      2,
+      4
+    ],
+    "ov8": [
+      2,
+      8
+    ],
+    "ov12": [
+      2,
+      12
+    ],
+    "k3": [
+      3,
+      8
+    ],
+    "k4": [
+      4,
+      8
+    ]
+  },
+  "conditions": [
+    "phase_sep",
+    "simultaneous",
+    "sim_rest",
+    "blocked"
+  ],
+  "exposures_per_pattern": 30,
+  "block_ms": 80,
+  "rate_hz": 2000.0,
+  "seeds": [
+    1
+  ],
+  "dale_all": true,
+  "summary": {
+    "k3/blocked": {
+      "min_sel": 4.174999999999997,
+      "min_sel_sd": 0.0,
+      "mean_sel": 6.233333333333332,
+      "n": 1
+    },
+    "k3/phase_sep": {
+      "min_sel": 9.625,
+      "min_sel_sd": 0.0,
+      "mean_sel": 10.116666666666667,
+      "n": 1
+    },
+    "k3/sim_rest": {
+      "min_sel": 17.825000000000003,
+      "min_sel_sd": 0.0,
+      "mean_sel": 19.3,
+      "n": 1
+    },
+    "k3/simultaneous": {
+      "min_sel": 2.375,
+      "min_sel_sd": 0.0,
+      "mean_sel": 3.2666666666666657,
+      "n": 1
+    },
+    "k4/blocked": {
+      "min_sel": 1.4250000000000043,
+      "min_sel_sd": 0.0,
+      "mean_sel": 5.0500000000000025,
+      "n": 1
+    },
+    "k4/phase_sep": {
+      "min_sel": 8.149999999999999,
+      "min_sel_sd": 0.0,
+      "mean_sel": 11.225000000000001,
+      "n": 1
+    },
+    "k4/sim_rest": {
+      "min_sel": 11.549999999999997,
+      "min_sel_sd": 0.0,
+      "mean_sel": 13.193749999999998,
+      "n": 1
+    },
+    "k4/simultaneous": {
+      "min_sel": 1.7250000000000014,
+      "min_sel_sd": 0.0,
+      "mean_sel": 3.368750000000002,
+      "n": 1
+    },
+    "ov0/blocked": {
+      "min_sel": 6.125,
+      "min_sel_sd": 0.0,
+      "mean_sel": 7.037499999999998,
+      "n": 1
+    },
+    "ov0/phase_sep": {
+      "min_sel": 6.375,
+      "min_sel_sd": 0.0,
+      "mean_sel": 7.699999999999999,
+      "n": 1
+    },
+    "ov0/sim_rest": {
+      "min_sel": 7.625,
+      "min_sel_sd": 0.0,
+      "mean_sel": 8.924999999999997,
+      "n": 1
+    },
+    "ov0/simultaneous": {
+      "min_sel": 0.7000000000000028,
+      "min_sel_sd": 0.0,
+      "mean_sel": 2.4875000000000007,
+      "n": 1
+    },
+    "ov12/blocked": {
+      "min_sel": 8.350000000000001,
+      "min_sel_sd": 0.0,
+      "mean_sel": 8.375,
+      "n": 1
+    },
+    "ov12/phase_sep": {
+      "min_sel": 7.125,
+      "min_sel_sd": 0.0,
+      "mean_sel": 7.825000000000003,
+      "n": 1
+    },
+    "ov12/sim_rest": {
+      "min_sel": 23.6,
+      "min_sel_sd": 0.0,
+      "mean_sel": 23.962500000000002,
+      "n": 1
+    },
+    "ov12/simultaneous": {
+      "min_sel": 4.900000000000006,
+      "min_sel_sd": 0.0,
+      "mean_sel": 5.700000000000003,
+      "n": 1
+    },
+    "ov4/blocked": {
+      "min_sel": 6.675000000000004,
+      "min_sel_sd": 0.0,
+      "mean_sel": 7.137500000000003,
+      "n": 1
+    },
+    "ov4/phase_sep": {
+      "min_sel": 6.274999999999999,
+      "min_sel_sd": 0.0,
+      "mean_sel": 8.099999999999998,
+      "n": 1
+    },
+    "ov4/sim_rest": {
+      "min_sel": 14.875,
+      "min_sel_sd": 0.0,
+      "mean_sel": 15.975000000000001,
+      "n": 1
+    },
+    "ov4/simultaneous": {
+      "min_sel": 2.1000000000000014,
+      "min_sel_sd": 0.0,
+      "mean_sel": 3.575000000000003,
+      "n": 1
+    },
+    "ov8/blocked": {
+      "min_sel": 6.050000000000004,
+      "min_sel_sd": 0.0,
+      "mean_sel": 6.612500000000004,
+      "n": 1
+    },
+    "ov8/phase_sep": {
+      "min_sel": 6.049999999999997,
+      "min_sel_sd": 0.0,
+      "mean_sel": 8.049999999999997,
+      "n": 1
+    },
+    "ov8/sim_rest": {
+      "min_sel": 18.574999999999996,
+      "min_sel_sd": 0.0,
+      "mean_sel": 19.812499999999996,
+      "n": 1
+    },
+    "ov8/simultaneous": {
+      "min_sel": 2.700000000000003,
+      "min_sel_sd": 0.0,
+      "mean_sel": 4.037500000000001,
+      "n": 1
+    }
+  },
+  "primary": {},
+  "secondary": {},
+  "runtime_s": 79.6,
+  "python": "3.14.6",
+  "numpy": "2.5.3"
+}

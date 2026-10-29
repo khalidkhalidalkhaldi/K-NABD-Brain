@@ -1,0 +1,282 @@
+{
+  "experiment": "phase13_rest_dissection",
+  "prereg": "docs/PHASE13_PREREG.md",
+  "pattern_size": 20,
+  "ctrl": [
+    60,
+    79
+  ],
+  "tasks": {
+    "ov8": [
+      2,
+      8
+    ],
+    "k4": [
+      4,
+      8
+    ]
+  },
+  "seq_task": "ov8 patterns, A then B",
+  "sim_conditions": {
+    "rest0": [
+      "spaced",
+      0,
+      true
+    ],
+    "spaced40": [
+      "spaced",
+      40,
+      true
+    ],
+    "spaced80": [
+      "spaced",
+      80,
+      true
+    ],
+    "spaced160": [
+      "spaced",
+      160,
+      true
+    ],
+    "spaced320": [
+      "spaced",
+      320,
+      true
+    ],
+    "massed_rest160": [
+      "massed_rest",
+      160,
+      true
+    ],
+    "spaced160_off": [
+      "spaced",
+      160,
+      false
+    ]
+  },
+  "seq_conditions": {
+    "seq_massed": [
+      "spaced",
+      0,
+      true
+    ],
+    "seq_spaced160": [
+      "spaced",
+      160,
+      true
+    ],
+    "seq_massed_rest160": [
+      "massed_rest",
+      160,
+      true
+    ]
+  },
+  "rest_levels_ms": [
+    0,
+    40,
+    80,
+    160,
+    320
+  ],
+  "exposures_per_pattern": 30,
+  "block_ms": 80,
+  "rate_hz": 2000.0,
+  "seeds": [
+    2
+  ],
+  "dale_all": true,
+  "summary": {
+    "ov8/rest0": {
+      "min_sel": 4.924999999999997,
+      "min_sel_sd": 0.0,
+      "mean_sel": 5.0,
+      "sel_A": 4.924999999999997,
+      "sel_B": 5.075000000000003,
+      "ctrl_hz": 41.375,
+      "raw_hz": 46.375,
+      "learn_ops": 4525946.0,
+      "n": 1
+    },
+    "ov8/spaced40": {
+      "min_sel": 5.375,
+      "min_sel_sd": 0.0,
+      "mean_sel": 5.725000000000001,
+      "sel_A": 6.075000000000003,
+      "sel_B": 5.375,
+      "ctrl_hz": 42.025,
+      "raw_hz": 47.75,
+      "learn_ops": 5354760.0,
+      "n": 1
+    },
+    "ov8/spaced80": {
+      "min_sel": 17.4,
+      "min_sel_sd": 0.0,
+      "mean_sel": 18.299999999999997,
+      "sel_A": 19.199999999999996,
+      "sel_B": 17.4,
+      "ctrl_hz": 39.6,
+      "raw_hz": 57.9,
+      "learn_ops": 5604249.0,
+      "n": 1
+    },
+    "ov8/spaced160": {
+      "min_sel": 21.049999999999997,
+      "min_sel_sd": 0.0,
+      "mean_sel": 21.312499999999996,
+      "sel_A": 21.049999999999997,
+      "sel_B": 21.574999999999996,
+      "ctrl_hz": 38.825,
+      "raw_hz": 60.1375,
+      "learn_ops": 7161488.0,
+      "n": 1
+    },
+    "ov8/spaced320": {
+      "min_sel": 21.525,
+      "min_sel_sd": 0.0,
+      "mean_sel": 21.575,
+      "sel_A": 21.525,
+      "sel_B": 21.625,
+      "ctrl_hz": 39.2,
+      "raw_hz": 60.775000000000006,
+      "learn_ops": 11002301.0,
+      "n": 1
+    },
+    "ov8/massed_rest160": {
+      "min_sel": 3.5500000000000043,
+      "min_sel_sd": 0.0,
+      "mean_sel": 3.6750000000000043,
+      "sel_A": 3.8000000000000043,
+      "sel_B": 3.5500000000000043,
+      "ctrl_hz": 44.9,
+      "raw_hz": 48.575,
+      "learn_ops": 8500550.0,
+      "n": 1
+    },
+    "ov8/spaced160_off": {
+      "min_sel": 5.200000000000017,
+      "min_sel_sd": 0.0,
+      "mean_sel": 7.112500000000011,
+      "sel_A": 9.025000000000006,
+      "sel_B": 5.200000000000017,
+      "ctrl_hz": 178.35,
+      "raw_hz": 185.4625,
+      "learn_ops": 12356555.0,
+      "n": 1
+    },
+    "k4/rest0": {
+      "min_sel": 2.125,
+      "min_sel_sd": 0.0,
+      "mean_sel": 3.118750000000002,
+      "sel_A": 3.9250000000000043,
+      "sel_B": 2.125,
+      "ctrl_hz": 41.675,
+      "raw_hz": 44.79375,
+      "learn_ops": 5661672.0,
+      "n": 1
+    },
+    "k4/spaced40": {
+      "min_sel": 2.549999999999997,
+      "min_sel_sd": 0.0,
+      "mean_sel": 3.068749999999998,
+      "sel_A": 3.549999999999997,
+      "sel_B": 2.75,
+      "ctrl_hz": 41.85,
+      "raw_hz": 44.91875,
+      "learn_ops": 7084958.0,
+      "n": 1
+    },
+    "k4/spaced80": {
+      "min_sel": 5.675000000000004,
+      "min_sel_sd": 0.0,
+      "mean_sel": 6.2062500000000025,
+      "sel_A": 6.825000000000003,
+      "sel_B": 5.675000000000004,
+      "ctrl_hz": 40.675,
+      "raw_hz": 46.881249999999994,
+      "learn_ops": 7518215.0,
+      "n": 1
+    },
+    "k4/spaced160": {
+      "min_sel": 10.899999999999999,
+      "min_sel_sd": 0.0,
+      "mean_sel": 11.306249999999999,
+      "sel_A": 11.149999999999999,
+      "sel_B": 11.674999999999997,
+      "ctrl_hz": 39.075,
+      "raw_hz": 50.381249999999994,
+      "learn_ops": 8245057.0,
+      "n": 1
+    },
+    "k4/spaced320": {
+      "min_sel": 14.649999999999999,
+      "min_sel_sd": 0.0,
+      "mean_sel": 15.19375,
+      "sel_A": 14.649999999999999,
+      "sel_B": 15.450000000000003,
+      "ctrl_hz": 36.75,
+      "raw_hz": 51.94375,
+      "learn_ops": 11765326.0,
+      "n": 1
+    },
+    "k4/massed_rest160": {
+      "min_sel": 1.5750000000000028,
+      "min_sel_sd": 0.0,
+      "mean_sel": 2.043750000000003,
+      "sel_A": 2.5250000000000057,
+      "sel_B": 2.25,
+      "ctrl_hz": 45.55,
+      "raw_hz": 47.59375,
+      "learn_ops": 9605242.0,
+      "n": 1
+    },
+    "k4/spaced160_off": {
+      "min_sel": 1.5500000000000114,
+      "min_sel_sd": 0.0,
+      "mean_sel": 3.13750000000001,
+      "sel_A": 3.6750000000000114,
+      "sel_B": 1.5500000000000114,
+      "ctrl_hz": 215.975,
+      "raw_hz": 219.1125,
+      "learn_ops": 14850237.0,
+      "n": 1
+    },
+    "seq/seq_massed": {
+      "min_sel": 3.4750000000000014,
+      "min_sel_sd": 0.0,
+      "mean_sel": 4.7500000000000036,
+      "sel_A": 3.4750000000000014,
+      "sel_B": 6.025000000000006,
+      "ctrl_hz": 43.55,
+      "raw_hz": 48.3,
+      "learn_ops": 7406589.0,
+      "n": 1
+    },
+    "seq/seq_spaced160": {
+      "min_sel": 15.099999999999994,
+      "min_sel_sd": 0.0,
+      "mean_sel": 20.424999999999997,
+      "sel_A": 15.099999999999994,
+      "sel_B": 25.75,
+      "ctrl_hz": 39.95,
+      "raw_hz": 60.375,
+      "learn_ops": 13552915.0,
+      "n": 1
+    },
+    "seq/seq_massed_rest160": {
+      "min_sel": 2.625,
+      "min_sel_sd": 0.0,
+      "mean_sel": 4.587499999999999,
+      "sel_A": 2.625,
+      "sel_B": 6.549999999999997,
+      "ctrl_hz": 46.875,
+      "raw_hz": 51.4625,
+      "learn_ops": 15373989.0,
+      "n": 1
+    }
+  },
+  "primary": {},
+  "secondary": {},
+  "runtime_s": 62.6,
+  "python": "3.14.6",
+  "numpy": "2.5.3"
+}

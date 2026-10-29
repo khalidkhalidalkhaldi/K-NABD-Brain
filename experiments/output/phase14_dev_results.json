@@ -1,0 +1,193 @@
+{
+  "experiment": "phase14_split_H3_H4",
+  "prereg": "docs/PHASE14_PREREG.md",
+  "pattern_size": 20,
+  "ctrl": [
+    60,
+    79
+  ],
+  "tasks": {
+    "ov8": [
+      2,
+      8
+    ],
+    "k4": [
+      4,
+      8
+    ]
+  },
+  "rest_kinds": [
+    "rest_learn",
+    "rest_off",
+    "rest_traces",
+    "rest_traces_norm"
+  ],
+  "seq_conditions": {
+    "AsBs": [
+      "spaced",
+      "spaced",
+      true
+    ],
+    "AmBm": [
+      "massed_rest",
+      "massed_rest",
+      true
+    ],
+    "AsBm": [
+      "spaced",
+      "massed_rest",
+      true
+    ],
+    "AmBs": [
+      "massed_rest",
+      "spaced",
+      true
+    ],
+    "AsBs_nomid": [
+      "spaced",
+      "spaced",
+      false
+    ],
+    "AmBm_nomid": [
+      "massed_rest",
+      "massed_rest",
+      false
+    ]
+  },
+  "rest_ms": 160,
+  "exposures_per_pattern": 30,
+  "block_ms": 80,
+  "rate_hz": 2000.0,
+  "seeds": [
+    3
+  ],
+  "dale_all": true,
+  "integrity": {},
+  "summary": {
+    "ov8/rest_learn": {
+      "min_sel": 25.15,
+      "sel_A": 25.15,
+      "sel_B": 28.025,
+      "ctrl_hz": 31.775,
+      "learn_ops": 6872887.0,
+      "n": 1
+    },
+    "ov8/rest_off": {
+      "min_sel": 4.700000000000017,
+      "sel_A": 4.700000000000017,
+      "sel_B": 10.325000000000017,
+      "ctrl_hz": 167.95,
+      "learn_ops": 11503087.0,
+      "n": 1
+    },
+    "ov8/rest_traces": {
+      "min_sel": 17.325000000000003,
+      "sel_A": 17.325000000000003,
+      "sel_B": 20.075000000000003,
+      "ctrl_hz": 50.625,
+      "learn_ops": 7832593.0,
+      "n": 1
+    },
+    "ov8/rest_traces_norm": {
+      "min_sel": 26.275,
+      "sel_A": 26.275,
+      "sel_B": 29.450000000000003,
+      "ctrl_hz": 31.125,
+      "learn_ops": 6814147.0,
+      "n": 1
+    },
+    "k4/rest_learn": {
+      "min_sel": 18.925,
+      "sel_A": 19.775000000000002,
+      "sel_B": 18.925,
+      "ctrl_hz": 29.2,
+      "learn_ops": 7812932.0,
+      "n": 1
+    },
+    "k4/rest_off": {
+      "min_sel": -0.9749999999999943,
+      "sel_A": 2.075000000000017,
+      "sel_B": -0.9749999999999943,
+      "ctrl_hz": 213.825,
+      "learn_ops": 14428119.0,
+      "n": 1
+    },
+    "k4/rest_traces": {
+      "min_sel": 12.474999999999994,
+      "sel_A": 13.224999999999994,
+      "sel_B": 13.274999999999991,
+      "ctrl_hz": 107.95,
+      "learn_ops": 11610064.0,
+      "n": 1
+    },
+    "k4/rest_traces_norm": {
+      "min_sel": 22.275,
+      "sel_A": 22.275,
+      "sel_B": 22.674999999999997,
+      "ctrl_hz": 27.225,
+      "learn_ops": 7634273.0,
+      "n": 1
+    },
+    "seq/AsBs": {
+      "min_sel": 17.125,
+      "sel_A": 17.125,
+      "sel_B": 31.475,
+      "ctrl_hz": 33.4,
+      "sel_A_mid": 27.875,
+      "drop_A": 10.75,
+      "learn_ops": 14462087.0,
+      "n": 1
+    },
+    "seq/AmBm": {
+      "min_sel": 7.600000000000001,
+      "sel_A": 7.600000000000001,
+      "sel_B": 12.325000000000003,
+      "ctrl_hz": 39.4,
+      "sel_A_mid": 9.824999999999996,
+      "drop_A": 2.2249999999999943,
+      "learn_ops": 16001309.0,
+      "n": 1
+    },
+    "seq/AsBm": {
+      "min_sel": 10.949999999999996,
+      "sel_A": 10.949999999999996,
+      "sel_B": 13.399999999999999,
+      "ctrl_hz": 37.95,
+      "sel_A_mid": 27.875,
+      "drop_A": 16.925000000000004,
+      "learn_ops": 15081871.0,
+      "n": 1
+    },
+    "seq/AmBs": {
+      "min_sel": 14.174999999999997,
+      "sel_A": 14.174999999999997,
+      "sel_B": 29.474999999999994,
+      "ctrl_hz": 35.2,
+      "sel_A_mid": 9.824999999999996,
+      "drop_A": -4.350000000000001,
+      "learn_ops": 15376235.0,
+      "n": 1
+    },
+    "seq/AsBs_nomid": {
+      "min_sel": 17.025000000000006,
+      "sel_A": 17.025000000000006,
+      "sel_B": 30.475,
+      "ctrl_hz": 33.3,
+      "learn_ops": 12909311.0,
+      "n": 1
+    },
+    "seq/AmBm_nomid": {
+      "min_sel": 5.275000000000006,
+      "sel_A": 5.275000000000006,
+      "sel_B": 10.950000000000003,
+      "ctrl_hz": 40.175,
+      "learn_ops": 14447508.0,
+      "n": 1
+    }
+  },
+  "primary": {},
+  "secondary": {},
+  "runtime_s": 55.8,
+  "python": "3.14.6",
+  "numpy": "2.5.3"
+}

@@ -1,0 +1,553 @@
+{
+  "experiment": "phase2_lesson_selectivity",
+  "lesson": {
+    "name": "نمط A",
+    "description": "عرض نمط A على المهاد 20 مرة",
+    "patterns": {
+      "A": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    "repeats": 20,
+    "present_ms": 100,
+    "rest_ms": 100,
+    "rate_hz": 2000.0,
+    "attention": 2.0
+  },
+  "untaught_pattern_B": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59
+  ],
+  "rule_comparison_seeds_1_5": {
+    "pair": {
+      "summary": {
+        "n": 5,
+        "selectivity_mean": -7.4,
+        "selectivity_sd": 1.18,
+        "t_stat": -14.07,
+        "positive_seeds": 0,
+        "max_rate_after_hz": 17.1,
+        "dale_always": true
+      },
+      "trials": [
+        {
+          "seed": 1,
+          "resp_A_before": 41.75,
+          "resp_A_after": 24.8,
+          "resp_B_before": 42.275,
+          "resp_B_after": 31.825,
+          "selectivity": -6.5,
+          "max_region_rate_after_hz": 15.512,
+          "dale": true
+        },
+        {
+          "seed": 2,
+          "resp_A_before": 44.275,
+          "resp_A_after": 24.975,
+          "resp_B_before": 42.5,
+          "resp_B_after": 32.125,
+          "selectivity": -8.924999999999997,
+          "max_region_rate_after_hz": 16.15,
+          "dale": true
+        },
+        {
+          "seed": 3,
+          "resp_A_before": 38.575,
+          "resp_A_after": 23.775,
+          "resp_B_before": 40.55,
+          "resp_B_after": 31.75,
+          "selectivity": -6.000000000000007,
+          "max_region_rate_after_hz": 15.15,
+          "dale": true
+        },
+        {
+          "seed": 4,
+          "resp_A_before": 42.675,
+          "resp_A_after": 25.625,
+          "resp_B_before": 40.95,
+          "resp_B_after": 31.45,
+          "selectivity": -7.549999999999994,
+          "max_region_rate_after_hz": 15.713,
+          "dale": true
+        },
+        {
+          "seed": 5,
+          "resp_A_before": 42.525,
+          "resp_A_after": 24.45,
+          "resp_B_before": 43.975,
+          "resp_B_after": 33.95,
+          "selectivity": -8.05,
+          "max_region_rate_after_hz": 17.062,
+          "dale": true
+        }
+      ]
+    },
+    "triplet": {
+      "summary": {
+        "n": 5,
+        "selectivity_mean": -7.84,
+        "selectivity_sd": 11.78,
+        "t_stat": -1.49,
+        "positive_seeds": 1,
+        "max_rate_after_hz": 194.5,
+        "dale_always": true
+      },
+      "trials": [
+        {
+          "seed": 1,
+          "resp_A_before": 41.475,
+          "resp_A_after": 205.05,
+          "resp_B_before": 42.125,
+          "resp_B_after": 195.75,
+          "selectivity": 9.950000000000017,
+          "max_region_rate_after_hz": 194.5,
+          "dale": true
+        },
+        {
+          "seed": 2,
+          "resp_A_before": 44.125,
+          "resp_A_after": 181.9,
+          "resp_B_before": 43.75,
+          "resp_B_after": 198.65,
+          "selectivity": -17.125,
+          "max_region_rate_after_hz": 194.025,
+          "dale": true
+        },
+        {
+          "seed": 3,
+          "resp_A_before": 39.45,
+          "resp_A_after": 171.6,
+          "resp_B_before": 40.225,
+          "resp_B_after": 174.3,
+          "selectivity": -1.9250000000000398,
+          "max_region_rate_after_hz": 145.5,
+          "dale": true
+        },
+        {
+          "seed": 4,
+          "resp_A_before": 43.275,
+          "resp_A_after": 183.625,
+          "resp_B_before": 40.675,
+          "resp_B_after": 198.65,
+          "selectivity": -17.62500000000003,
+          "max_region_rate_after_hz": 190.838,
+          "dale": true
+        },
+        {
+          "seed": 5,
+          "resp_A_before": 43.475,
+          "resp_A_after": 164.925,
+          "resp_B_before": 44.5,
+          "resp_B_after": 178.425,
+          "selectivity": -12.474999999999994,
+          "max_region_rate_after_hz": 175.887,
+          "dale": true
+        }
+      ]
+    },
+    "triplet+fast_threshold_1s": {
+      "summary": {
+        "n": 5,
+        "selectivity_mean": -11.04,
+        "selectivity_sd": 1.03,
+        "t_stat": -24.06,
+        "positive_seeds": 0,
+        "max_rate_after_hz": 12.7,
+        "dale_always": true
+      },
+      "trials": [
+        {
+          "seed": 1,
+          "resp_A_before": 41.25,
+          "resp_A_after": 9.325,
+          "resp_B_before": 41.4,
+          "resp_B_after": 21.25,
+          "selectivity": -11.775000000000002,
+          "max_region_rate_after_hz": 12.15,
+          "dale": true
+        },
+        {
+          "seed": 2,
+          "resp_A_before": 43.425,
+          "resp_A_after": 9.65,
+          "resp_B_before": 41.7,
+          "resp_B_after": 19.5,
+          "selectivity": -11.574999999999996,
+          "max_region_rate_after_hz": 12.225,
+          "dale": true
+        },
+        {
+          "seed": 3,
+          "resp_A_before": 39.175,
+          "resp_A_after": 9.2,
+          "resp_B_before": 40.2,
+          "resp_B_after": 20.475,
+          "selectivity": -10.249999999999996,
+          "max_region_rate_after_hz": 12.65,
+          "dale": true
+        },
+        {
+          "seed": 4,
+          "resp_A_before": 42.25,
+          "resp_A_after": 9.375,
+          "resp_B_before": 39.5,
+          "resp_B_after": 18.575,
+          "selectivity": -11.95,
+          "max_region_rate_after_hz": 12.162,
+          "dale": true
+        },
+        {
+          "seed": 5,
+          "resp_A_before": 41.9,
+          "resp_A_after": 9.65,
+          "resp_B_before": 43.4,
+          "resp_B_after": 20.8,
+          "selectivity": -9.650000000000002,
+          "max_region_rate_after_hz": 12.05,
+          "dale": true
+        }
+      ]
+    },
+    "triplet+slow_threshold_60s": {
+      "summary": {
+        "n": 5,
+        "selectivity_mean": -5.27,
+        "selectivity_sd": 9.04,
+        "t_stat": -1.3,
+        "positive_seeds": 1,
+        "max_rate_after_hz": 197.5,
+        "dale_always": true
+      },
+      "trials": [
+        {
+          "seed": 1,
+          "resp_A_before": 45.475,
+          "resp_A_after": 202.1,
+          "resp_B_before": 45.55,
+          "resp_B_after": 197.6,
+          "selectivity": 4.574999999999989,
+          "max_region_rate_after_hz": 194.363,
+          "dale": true
+        },
+        {
+          "seed": 2,
+          "resp_A_before": 49.625,
+          "resp_A_after": 189.25,
+          "resp_B_before": 47.875,
+          "resp_B_after": 202.975,
+          "selectivity": -15.474999999999994,
+          "max_region_rate_after_hz": 189.463,
+          "dale": true
+        },
+        {
+          "seed": 3,
+          "resp_A_before": 41.6,
+          "resp_A_after": 186.225,
+          "resp_B_before": 42.95,
+          "resp_B_after": 187.575,
+          "selectivity": 0.0,
+          "max_region_rate_after_hz": 190.25,
+          "dale": true
+        },
+        {
+          "seed": 4,
+          "resp_A_before": 46.85,
+          "resp_A_after": 183.575,
+          "resp_B_before": 43.85,
+          "resp_B_after": 194.85,
+          "selectivity": -14.275000000000006,
+          "max_region_rate_after_hz": 197.475,
+          "dale": true
+        },
+        {
+          "seed": 5,
+          "resp_A_before": 48.275,
+          "resp_A_after": 177.825,
+          "resp_B_before": 48.75,
+          "resp_B_after": 179.45,
+          "selectivity": -1.1500000000000057,
+          "max_region_rate_after_hz": 187.6,
+          "dale": true
+        }
+      ]
+    },
+    "triplet+normalization": {
+      "summary": {
+        "n": 5,
+        "selectivity_mean": 19.58,
+        "selectivity_sd": 1.99,
+        "t_stat": 21.97,
+        "positive_seeds": 5,
+        "max_rate_after_hz": 31.0,
+        "dale_always": true
+      },
+      "trials": [
+        {
+          "seed": 1,
+          "resp_A_before": 42.45,
+          "resp_A_after": 63.2,
+          "resp_B_before": 42.725,
+          "resp_B_after": 43.9,
+          "selectivity": 19.575000000000003,
+          "max_region_rate_after_hz": 30.025,
+          "dale": true
+        },
+        {
+          "seed": 2,
+          "resp_A_before": 45.25,
+          "resp_A_after": 60.425,
+          "resp_B_before": 43.35,
+          "resp_B_after": 41.55,
+          "selectivity": 16.975,
+          "max_region_rate_after_hz": 29.488,
+          "dale": true
+        },
+        {
+          "seed": 3,
+          "resp_A_before": 40.05,
+          "resp_A_after": 59.25,
+          "resp_B_before": 40.95,
+          "resp_B_after": 37.575,
+          "selectivity": 22.575000000000003,
+          "max_region_rate_after_hz": 25.575,
+          "dale": true
+        },
+        {
+          "seed": 4,
+          "resp_A_before": 43.6,
+          "resp_A_after": 61.325,
+          "resp_B_before": 40.775,
+          "resp_B_after": 38.95,
+          "selectivity": 19.549999999999997,
+          "max_region_rate_after_hz": 27.0,
+          "dale": true
+        },
+        {
+          "seed": 5,
+          "resp_A_before": 44.0,
+          "resp_A_after": 60.375,
+          "resp_B_before": 44.625,
+          "resp_B_after": 41.775,
+          "selectivity": 19.225,
+          "max_region_rate_after_hz": 31.025,
+          "dale": true
+        }
+      ]
+    }
+  },
+  "chosen_rule": "triplet+normalization",
+  "chosen_rule_params": {
+    "a_plus": 0.0,
+    "a_minus": 0.0071,
+    "tau_plus": 16.8,
+    "tau_minus": 33.7,
+    "a3_plus": 0.0065,
+    "tau_y": 114.0,
+    "w_max": 2.0,
+    "dt": 1.0,
+    "tau_elig": 1000.0,
+    "lr_dopamine": 0.01,
+    "target_rate_hz": 0.0,
+    "tau_homeo": 1000.0
+  },
+  "chosen_seeds_1_10": {
+    "summary": {
+      "n": 10,
+      "selectivity_mean": 20.31,
+      "selectivity_sd": 2.1,
+      "t_stat": 30.61,
+      "positive_seeds": 10,
+      "max_rate_after_hz": 31.3,
+      "dale_always": true
+    },
+    "trials": [
+      {
+        "seed": 1,
+        "resp_A_before": 42.45,
+        "resp_A_after": 63.2,
+        "resp_B_before": 42.725,
+        "resp_B_after": 43.9,
+        "selectivity": 19.575000000000003,
+        "max_region_rate_after_hz": 30.025,
+        "dale": true
+      },
+      {
+        "seed": 2,
+        "resp_A_before": 45.25,
+        "resp_A_after": 60.425,
+        "resp_B_before": 43.35,
+        "resp_B_after": 41.55,
+        "selectivity": 16.975,
+        "max_region_rate_after_hz": 29.488,
+        "dale": true
+      },
+      {
+        "seed": 3,
+        "resp_A_before": 40.05,
+        "resp_A_after": 59.25,
+        "resp_B_before": 40.95,
+        "resp_B_after": 37.575,
+        "selectivity": 22.575000000000003,
+        "max_region_rate_after_hz": 25.575,
+        "dale": true
+      },
+      {
+        "seed": 4,
+        "resp_A_before": 43.6,
+        "resp_A_after": 61.325,
+        "resp_B_before": 40.775,
+        "resp_B_after": 38.95,
+        "selectivity": 19.549999999999997,
+        "max_region_rate_after_hz": 27.0,
+        "dale": true
+      },
+      {
+        "seed": 5,
+        "resp_A_before": 44.0,
+        "resp_A_after": 60.375,
+        "resp_B_before": 44.625,
+        "resp_B_after": 41.775,
+        "selectivity": 19.225,
+        "max_region_rate_after_hz": 31.025,
+        "dale": true
+      },
+      {
+        "seed": 6,
+        "resp_A_before": 42.125,
+        "resp_A_after": 60.275,
+        "resp_B_before": 42.95,
+        "resp_B_after": 41.95,
+        "selectivity": 19.15,
+        "max_region_rate_after_hz": 29.988,
+        "dale": true
+      },
+      {
+        "seed": 7,
+        "resp_A_before": 41.65,
+        "resp_A_after": 61.225,
+        "resp_B_before": 45.4,
+        "resp_B_after": 45.475,
+        "selectivity": 19.5,
+        "max_region_rate_after_hz": 30.587,
+        "dale": true
+      },
+      {
+        "seed": 8,
+        "resp_A_before": 41.075,
+        "resp_A_after": 58.425,
+        "resp_B_before": 42.525,
+        "resp_B_after": 36.075,
+        "selectivity": 23.79999999999999,
+        "max_region_rate_after_hz": 27.038,
+        "dale": true
+      },
+      {
+        "seed": 9,
+        "resp_A_before": 43.85,
+        "resp_A_after": 64.325,
+        "resp_B_before": 48.125,
+        "resp_B_after": 48.725,
+        "selectivity": 19.875,
+        "max_region_rate_after_hz": 31.325,
+        "dale": true
+      },
+      {
+        "seed": 10,
+        "resp_A_before": 41.825,
+        "resp_A_after": 60.275,
+        "resp_B_before": 42.975,
+        "resp_B_after": 38.525,
+        "selectivity": 22.9,
+        "max_region_rate_after_hz": 27.587,
+        "dale": true
+      }
+    ]
+  },
+  "growth_demo": {
+    "new_cell": {
+      "id": 700,
+      "type": "exc",
+      "region": "hippocampus",
+      "born_step": 4000,
+      "origin": "growth",
+      "lesson": "نمط A",
+      "reason": "عرض: نمو يدوي بعد الدرس",
+      "purpose": "تمثيل ذكرى نمط A (الربط الفعلي في المرحلة 3)",
+      "inputs": 18,
+      "outputs": 16,
+      "spikes": 20,
+      "rate_hz": 20.0,
+      "region_title": "الحُصين",
+      "region_role": "يكوّن ذكريات الأحداث الجديدة ويعيد تشغيلها أثناء النوم"
+    },
+    "region": {
+      "name": "hippocampus",
+      "title": "الحُصين",
+      "role": "يكوّن ذكريات الأحداث الجديدة ويعيد تشغيلها أثناء النوم",
+      "note": "يتصل بالقشرة عبر القشرة الشمية الداخلية، هنا اتصال مباشر",
+      "exc": 88,
+      "inh": 22,
+      "grown": 10,
+      "inputs_from": [
+        "amygdala",
+        "sensory_cortex"
+      ],
+      "outputs_to": [
+        "amygdala",
+        "prefrontal"
+      ]
+    },
+    "lesson_log": [
+      {
+        "lesson": "نمط A",
+        "course": null,
+        "description": "عرض نمط A على المهاد 20 مرة",
+        "patterns": [
+          "A"
+        ],
+        "start_step": 0,
+        "end_step": 4000
+      }
+    ]
+  },
+  "runtime_s": 199.1,
+  "python": "3.14.6",
+  "numpy": "2.5.3"
+}

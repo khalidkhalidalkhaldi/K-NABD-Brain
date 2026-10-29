@@ -1,0 +1,742 @@
+{
+  "experiment": "phase7_birthorder_forgetting",
+  "prereg": "docs/PHASE7_PREREG.md",
+  "n_lessons": 10,
+  "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "summary": {
+    "protected": {
+      "mean_r": 0.09307940611092472,
+      "sd_r": 0.4016702852305567,
+      "n": 10,
+      "all_r": [
+        -0.2045,
+        -0.1501,
+        0.5572,
+        0.5161,
+        0.2557,
+        -0.4484,
+        -0.0859,
+        0.1294,
+        -0.3398,
+        0.7011
+      ]
+    },
+    "unprotected": {
+      "mean_r": -0.10769270995376068,
+      "sd_r": 0.34520425798234405,
+      "n": 10,
+      "all_r": [
+        -0.6351,
+        -0.0588,
+        0.1281,
+        -0.222,
+        -0.0152,
+        -0.1639,
+        0.4922,
+        0.1853,
+        -0.6199,
+        -0.1674
+      ]
+    }
+  },
+  "tests": {
+    "seeds": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "r_protected": [
+      -0.20448825247331429,
+      -0.15010639555449312,
+      0.5571739132129344,
+      0.5161090158500384,
+      0.2557292213321611,
+      -0.4483543936740207,
+      -0.08592492695196637,
+      0.1293891566704703,
+      -0.3398134146005188,
+      0.7010801372979562
+    ],
+    "r_unprotected": [
+      -0.6351482349047348,
+      -0.0588451970239277,
+      0.12805329773157983,
+      -0.2219701225661856,
+      -0.015237654561479635,
+      -0.16389370638747397,
+      0.4921679150813425,
+      0.18525619886528996,
+      -0.6198802901342424,
+      -0.16742930563777522
+    ],
+    "primary_unprotected_lt_protected": {
+      "n": 10,
+      "mean_diff": -0.20077211606468542,
+      "t": -1.402630784611609,
+      "df": 9,
+      "p": 0.19426754939661928,
+      "ci95": [
+        -0.5245765594212043,
+        0.12303232729183344
+      ],
+      "dz": -0.4435507995641737,
+      "sign_flip_p": 0.1953125,
+      "p_holm": 0.5828026481898578
+    },
+    "protected_vs_0": {
+      "n": 10,
+      "mean_diff": 0.09307940611092472,
+      "t": 0.7327973648769314,
+      "df": 9,
+      "p": 0.4823302147182571,
+      "ci95": [
+        -0.19425820635195987,
+        0.3804170185738093
+      ],
+      "dz": 0.23173087363805767,
+      "p_holm": 0.6993018604297996
+    },
+    "unprotected_vs_0": {
+      "n": 10,
+      "mean_diff": -0.10769270995376068,
+      "t": -0.9865296935798179,
+      "df": 9,
+      "p": 0.3496509302148998,
+      "ci95": [
+        -0.3546369598719087,
+        0.13925153996438736
+      ],
+      "dz": -0.31196808111002144,
+      "p_holm": 0.6993018604297996
+    },
+    "claim_supported": false
+  },
+  "example_audit": {
+    "why_know_L0": {
+      "name": "L0:p",
+      "lesson": "L0",
+      "description": "نمط 0",
+      "learned_at_step": 1000,
+      "lesson_window": [
+        1000,
+        5000
+      ],
+      "tier": "core",
+      "important": true,
+      "pattern_size": 20,
+      "cells_grown_for_it": [],
+      "cells_born_after_it": 90,
+      "last_strength": null,
+      "reference_strength": null,
+      "history": [
+        [
+          1000,
+          "ولدت"
+        ],
+        [
+          7250,
+          "صارت أساسية"
+        ]
+      ],
+      "explanation": "أعرف «L0:p» من درس «L0» (الخطوة 1000)، طبقتها الآن «core»، ووُلدت بعدها 90 خلية."
+    },
+    "why_cell_first_grown": {
+      "id": 900,
+      "type": "exc",
+      "region": "sensory_cortex",
+      "born_step": 7250,
+      "origin": "growth",
+      "lesson": "L0",
+      "reason": "جدول نمو ثابت (تجربة المرحلة 7)",
+      "purpose": "خلايا تُضاف بعد درس L0",
+      "inputs": 51,
+      "outputs": 51,
+      "spikes": 6245,
+      "rate_hz": 65.05,
+      "region_title": "القشرة الحسية",
+      "region_role": "تحلل المدخل الحسي إلى خصائص (حواف، أشكال، ملمس)",
+      "explanation": "وُلدت الخلية 900 في الخطوة 7250 لتعلّم درس «L0»؛ السبب: جدول نمو ثابت (تجربة المرحلة 7)"
+    },
+    "forgotten_report": [
+      {
+        "name": "L0:p",
+        "tier": "core",
+        "important": true,
+        "nights": 10,
+        "reference_strength": null,
+        "current_strength": null,
+        "retention": null,
+        "cells_born_after_it": 90,
+        "weakened": false,
+        "last_event": "صارت أساسية"
+      },
+      {
+        "name": "L1:p",
+        "tier": "core",
+        "important": true,
+        "nights": 9,
+        "reference_strength": null,
+        "current_strength": null,
+        "retention": null,
+        "cells_born_after_it": 80,
+        "weakened": false,
+        "last_event": "صارت أساسية"
+      },
+      {
+        "name": "L2:p",
+        "tier": "core",
+        "important": true,
+        "nights": 8,
+        "reference_strength": null,
+        "current_strength": null,
+        "retention": null,
+        "cells_born_after_it": 70,
+        "weakened": false,
+        "last_event": "صارت أساسية"
+      },
+      {
+        "name": "L3:p",
+        "tier": "core",
+        "important": true,
+        "nights": 7,
+        "reference_strength": null,
+        "current_strength": null,
+        "retention": null,
+        "cells_born_after_it": 60,
+        "weakened": false,
+        "last_event": "صارت أساسية"
+      },
+      {
+        "name": "L4:p",
+        "tier": "core",
+        "important": true,
+        "nights": 6,
+        "reference_strength": null,
+        "current_strength": null,
+        "retention": null,
+        "cells_born_after_it": 50,
+        "weakened": false,
+        "last_event": "صارت أساسية"
+      },
+      {
+        "name": "L5:p",
+        "tier": "core",
+        "important": true,
+        "nights": 5,
+        "reference_strength": null,
+        "current_strength": null,
+        "retention": null,
+        "cells_born_after_it": 40,
+        "weakened": false,
+        "last_event": "صارت أساسية"
+      },
+      {
+        "name": "L6:p",
+        "tier": "core",
+        "important": true,
+        "nights": 4,
+        "reference_strength": null,
+        "current_strength": null,
+        "retention": null,
+        "cells_born_after_it": 30,
+        "weakened": false,
+        "last_event": "صارت أساسية"
+      },
+      {
+        "name": "L7:p",
+        "tier": "core",
+        "important": true,
+        "nights": 3,
+        "reference_strength": null,
+        "current_strength": null,
+        "retention": null,
+        "cells_born_after_it": 20,
+        "weakened": false,
+        "last_event": "صارت أساسية"
+      },
+      {
+        "name": "L8:p",
+        "tier": "core",
+        "important": true,
+        "nights": 2,
+        "reference_strength": null,
+        "current_strength": null,
+        "retention": null,
+        "cells_born_after_it": 10,
+        "weakened": false,
+        "last_event": "صارت أساسية"
+      },
+      {
+        "name": "L9:p",
+        "tier": "core",
+        "important": true,
+        "nights": 1,
+        "reference_strength": null,
+        "current_strength": null,
+        "retention": null,
+        "cells_born_after_it": 0,
+        "weakened": false,
+        "last_event": "صارت أساسية"
+      }
+    ],
+    "integrity": {
+      "ok": true,
+      "n_issues": 0,
+      "issues": []
+    },
+    "provenance_summary": {
+      "lessons_taught": [
+        {
+          "lesson": "L0",
+          "window": [
+            1000,
+            5000
+          ],
+          "grew_cells": 0
+        },
+        {
+          "lesson": "L1",
+          "window": [
+            7250,
+            11250
+          ],
+          "grew_cells": 0
+        },
+        {
+          "lesson": "L2",
+          "window": [
+            14250,
+            18250
+          ],
+          "grew_cells": 0
+        },
+        {
+          "lesson": "L3",
+          "window": [
+            22000,
+            26000
+          ],
+          "grew_cells": 0
+        },
+        {
+          "lesson": "L4",
+          "window": [
+            30500,
+            34500
+          ],
+          "grew_cells": 0
+        },
+        {
+          "lesson": "L5",
+          "window": [
+            39750,
+            43750
+          ],
+          "grew_cells": 0
+        },
+        {
+          "lesson": "L6",
+          "window": [
+            49750,
+            53750
+          ],
+          "grew_cells": 0
+        },
+        {
+          "lesson": "L7",
+          "window": [
+            60500,
+            64500
+          ],
+          "grew_cells": 0
+        },
+        {
+          "lesson": "L8",
+          "window": [
+            72000,
+            76000
+          ],
+          "grew_cells": 0
+        },
+        {
+          "lesson": "L9",
+          "window": [
+            84250,
+            88250
+          ],
+          "grew_cells": 0
+        }
+      ],
+      "growth_events": [
+        {
+          "step": 7250,
+          "lesson": "L0",
+          "region": "sensory_cortex",
+          "committed_share_when_triggered": 0.049,
+          "n_cells": 10,
+          "first_cell_certificate": {
+            "id": 900,
+            "type": "exc",
+            "region": "sensory_cortex",
+            "born_step": 7250,
+            "origin": "growth",
+            "lesson": "L0",
+            "reason": "جدول نمو ثابت (تجربة المرحلة 7)",
+            "purpose": "خلايا تُضاف بعد درس L0",
+            "inputs": 51,
+            "outputs": 51,
+            "spikes": 6245,
+            "rate_hz": 65.05,
+            "region_title": "القشرة الحسية",
+            "region_role": "تحلل المدخل الحسي إلى خصائص (حواف، أشكال، ملمس)"
+          }
+        },
+        {
+          "step": 14250,
+          "lesson": "L1",
+          "region": "sensory_cortex",
+          "committed_share_when_triggered": 0.1143,
+          "n_cells": 10,
+          "first_cell_certificate": {
+            "id": 910,
+            "type": "exc",
+            "region": "sensory_cortex",
+            "born_step": 14250,
+            "origin": "growth",
+            "lesson": "L1",
+            "reason": "جدول نمو ثابت (تجربة المرحلة 7)",
+            "purpose": "خلايا تُضاف بعد درس L1",
+            "inputs": 41,
+            "outputs": 54,
+            "spikes": 5682,
+            "rate_hz": 63.84,
+            "region_title": "القشرة الحسية",
+            "region_role": "تحلل المدخل الحسي إلى خصائص (حواف، أشكال، ملمس)"
+          }
+        },
+        {
+          "step": 22000,
+          "lesson": "L2",
+          "region": "sensory_cortex",
+          "committed_share_when_triggered": 0.1909,
+          "n_cells": 10,
+          "first_cell_certificate": {
+            "id": 920,
+            "type": "exc",
+            "region": "sensory_cortex",
+            "born_step": 22000,
+            "origin": "growth",
+            "lesson": "L2",
+            "reason": "جدول نمو ثابت (تجربة المرحلة 7)",
+            "purpose": "خلايا تُضاف بعد درس L2",
+            "inputs": 46,
+            "outputs": 54,
+            "spikes": 5249,
+            "rate_hz": 64.6,
+            "region_title": "القشرة الحسية",
+            "region_role": "تحلل المدخل الحسي إلى خصائص (حواف، أشكال، ملمس)"
+          }
+        },
+        {
+          "step": 30500,
+          "lesson": "L3",
+          "region": "sensory_cortex",
+          "committed_share_when_triggered": 0.196,
+          "n_cells": 10,
+          "first_cell_certificate": {
+            "id": 930,
+            "type": "exc",
+            "region": "sensory_cortex",
+            "born_step": 30500,
+            "origin": "growth",
+            "lesson": "L3",
+            "reason": "جدول نمو ثابت (تجربة المرحلة 7)",
+            "purpose": "خلايا تُضاف بعد درس L3",
+            "inputs": 15,
+            "outputs": 56,
+            "spikes": 627,
+            "rate_hz": 8.62,
+            "region_title": "القشرة الحسية",
+            "region_role": "تحلل المدخل الحسي إلى خصائص (حواف، أشكال، ملمس)"
+          }
+        },
+        {
+          "step": 39750,
+          "lesson": "L4",
+          "region": "sensory_cortex",
+          "committed_share_when_triggered": 0.2166,
+          "n_cells": 10,
+          "first_cell_certificate": {
+            "id": 940,
+            "type": "exc",
+            "region": "sensory_cortex",
+            "born_step": 39750,
+            "origin": "growth",
+            "lesson": "L4",
+            "reason": "جدول نمو ثابت (تجربة المرحلة 7)",
+            "purpose": "خلايا تُضاف بعد درس L4",
+            "inputs": 43,
+            "outputs": 45,
+            "spikes": 2765,
+            "rate_hz": 43.54,
+            "region_title": "القشرة الحسية",
+            "region_role": "تحلل المدخل الحسي إلى خصائص (حواف، أشكال، ملمس)"
+          }
+        },
+        {
+          "step": 49750,
+          "lesson": "L5",
+          "region": "sensory_cortex",
+          "committed_share_when_triggered": 0.2822,
+          "n_cells": 10,
+          "first_cell_certificate": {
+            "id": 950,
+            "type": "exc",
+            "region": "sensory_cortex",
+            "born_step": 49750,
+            "origin": "growth",
+            "lesson": "L5",
+            "reason": "جدول نمو ثابت (تجربة المرحلة 7)",
+            "purpose": "خلايا تُضاف بعد درس L5",
+            "inputs": 47,
+            "outputs": 46,
+            "spikes": 2297,
+            "rate_hz": 42.93,
+            "region_title": "القشرة الحسية",
+            "region_role": "تحلل المدخل الحسي إلى خصائص (حواف، أشكال، ملمس)"
+          }
+        },
+        {
+          "step": 60500,
+          "lesson": "L6",
+          "region": "sensory_cortex",
+          "committed_share_when_triggered": 0.3159,
+          "n_cells": 10,
+          "first_cell_certificate": {
+            "id": 960,
+            "type": "exc",
+            "region": "sensory_cortex",
+            "born_step": 60500,
+            "origin": "growth",
+            "lesson": "L6",
+            "reason": "جدول نمو ثابت (تجربة المرحلة 7)",
+            "purpose": "خلايا تُضاف بعد درس L6",
+            "inputs": 32,
+            "outputs": 54,
+            "spikes": 1732,
+            "rate_hz": 40.51,
+            "region_title": "القشرة الحسية",
+            "region_role": "تحلل المدخل الحسي إلى خصائص (حواف، أشكال، ملمس)"
+          }
+        },
+        {
+          "step": 72000,
+          "lesson": "L7",
+          "region": "sensory_cortex",
+          "committed_share_when_triggered": 0.3735,
+          "n_cells": 10,
+          "first_cell_certificate": {
+            "id": 970,
+            "type": "exc",
+            "region": "sensory_cortex",
+            "born_step": 72000,
+            "origin": "growth",
+            "lesson": "L7",
+            "reason": "جدول نمو ثابت (تجربة المرحلة 7)",
+            "purpose": "خلايا تُضاف بعد درس L7",
+            "inputs": 40,
+            "outputs": 47,
+            "spikes": 1654,
+            "rate_hz": 52.93,
+            "region_title": "القشرة الحسية",
+            "region_role": "تحلل المدخل الحسي إلى خصائص (حواف، أشكال، ملمس)"
+          }
+        },
+        {
+          "step": 84250,
+          "lesson": "L8",
+          "region": "sensory_cortex",
+          "committed_share_when_triggered": 0.3674,
+          "n_cells": 10,
+          "first_cell_certificate": {
+            "id": 980,
+            "type": "exc",
+            "region": "sensory_cortex",
+            "born_step": 84250,
+            "origin": "growth",
+            "lesson": "L8",
+            "reason": "جدول نمو ثابت (تجربة المرحلة 7)",
+            "purpose": "خلايا تُضاف بعد درس L8",
+            "inputs": 45,
+            "outputs": 40,
+            "spikes": 1142,
+            "rate_hz": 60.11,
+            "region_title": "القشرة الحسية",
+            "region_role": "تحلل المدخل الحسي إلى خصائص (حواف، أشكال، ملمس)"
+          }
+        }
+      ],
+      "nights": [
+        {
+          "night": 1,
+          "protected_synapses": 562,
+          "pruned_synapses": 420,
+          "replayed": [
+            "L0:p"
+          ],
+          "rescued": []
+        },
+        {
+          "night": 2,
+          "protected_synapses": 683,
+          "pruned_synapses": 766,
+          "replayed": [
+            "L0:p",
+            "L1:p"
+          ],
+          "rescued": []
+        },
+        {
+          "night": 3,
+          "protected_synapses": 1500,
+          "pruned_synapses": 1013,
+          "replayed": [
+            "L0:p",
+            "L1:p",
+            "L2:p"
+          ],
+          "rescued": []
+        },
+        {
+          "night": 4,
+          "protected_synapses": 1102,
+          "pruned_synapses": 442,
+          "replayed": [
+            "L0:p",
+            "L1:p",
+            "L2:p",
+            "L3:p"
+          ],
+          "rescued": []
+        },
+        {
+          "night": 5,
+          "protected_synapses": 1327,
+          "pruned_synapses": 276,
+          "replayed": [
+            "L0:p",
+            "L1:p",
+            "L2:p",
+            "L3:p",
+            "L4:p"
+          ],
+          "rescued": []
+        },
+        {
+          "night": 6,
+          "protected_synapses": 2246,
+          "pruned_synapses": 261,
+          "replayed": [
+            "L0:p",
+            "L1:p",
+            "L2:p",
+            "L3:p",
+            "L4:p",
+            "L5:p"
+          ],
+          "rescued": []
+        },
+        {
+          "night": 7,
+          "protected_synapses": 2569,
+          "pruned_synapses": 362,
+          "replayed": [
+            "L0:p",
+            "L1:p",
+            "L2:p",
+            "L3:p",
+            "L4:p",
+            "L5:p",
+            "L6:p"
+          ],
+          "rescued": []
+        },
+        {
+          "night": 8,
+          "protected_synapses": 2692,
+          "pruned_synapses": 309,
+          "replayed": [
+            "L0:p",
+            "L1:p",
+            "L2:p",
+            "L3:p",
+            "L4:p",
+            "L5:p",
+            "L6:p",
+            "L7:p"
+          ],
+          "rescued": []
+        },
+        {
+          "night": 9,
+          "protected_synapses": 1794,
+          "pruned_synapses": 348,
+          "replayed": [
+            "L0:p",
+            "L1:p",
+            "L2:p",
+            "L3:p",
+            "L4:p",
+            "L5:p",
+            "L6:p",
+            "L7:p",
+            "L8:p"
+          ],
+          "rescued": []
+        },
+        {
+          "night": 10,
+          "protected_synapses": 5226,
+          "pruned_synapses": 646,
+          "replayed": [
+            "L0:p",
+            "L1:p",
+            "L2:p",
+            "L3:p",
+            "L4:p",
+            "L5:p",
+            "L6:p",
+            "L7:p",
+            "L8:p",
+            "L9:p"
+          ],
+          "rescued": []
+        }
+      ],
+      "cells_total": 990,
+      "cells_initial": 900,
+      "cells_grown": 90
+    }
+  },
+  "runtime_s": 1915.1,
+  "python": "3.14.6",
+  "numpy": "2.5.3"
+}

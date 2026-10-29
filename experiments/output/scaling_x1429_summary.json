@@ -1,0 +1,26 @@
+{
+  "scale": 1429,
+  "sleep": "full",
+  "python": "3.14.6",
+  "numpy": "2.5.3",
+  "cells": 1000300,
+  "synapses": 20004535,
+  "memory_mb": 600.1,
+  "selectivity": [
+    19.06948915325402
+  ],
+  "retention_no_sleep": [
+    0.14373720362140752
+  ],
+  "kept_no_sleep": [
+    2.7907365290412827
+  ],
+  "retention_sleep": [
+    0.6178229270982407
+  ],
+  "kept_sleep": [
+    12.804636109167252
+  ],
+  "max_rate_hz": 31.862,
+  "dale_always": true
+}

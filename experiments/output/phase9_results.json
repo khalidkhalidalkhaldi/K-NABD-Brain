@@ -1,0 +1,69 @@
+{
+  "experiment": "phase9_maturation_effect",
+  "prereg": "docs/PHASE9_PREREG.md",
+  "n_lessons": 8,
+  "mat_boost": 2.0,
+  "mat_tau": 10000.0,
+  "seeds": [
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120
+  ],
+  "summary": {
+    "off": {
+      "plasticity_mean": 5.843953181851849,
+      "plasticity_sd": 3.4721719633257537,
+      "retention_early_mean": 9.39375,
+      "retention_early_sd": 3.891937476067444,
+      "n": 10
+    },
+    "on": {
+      "plasticity_mean": 6.126391737092563,
+      "plasticity_sd": 2.857836288816435,
+      "retention_early_mean": 8.694485294117648,
+      "retention_early_sd": 4.754636783211033,
+      "n": 10
+    }
+  },
+  "tests": {
+    "H1_plasticity": {
+      "n": 10,
+      "mean_diff": 0.2824385552407146,
+      "t": 0.36839365696490456,
+      "df": 9,
+      "p": 0.7210958386225459,
+      "ci95": [
+        -1.4519029262387688,
+        2.016780036720198
+      ],
+      "dz": 0.11649630315678508,
+      "sign_flip_p": 0.728515625,
+      "p_holm": 1.0
+    },
+    "H2_retention_early": {
+      "n": 10,
+      "mean_diff": -0.6992647058823515,
+      "t": -0.5382059130597102,
+      "df": 9,
+      "p": 0.6034883069746035,
+      "ci95": [
+        -3.638375229791148,
+        2.2398458180264447
+      ],
+      "dz": -0.17019565354392463,
+      "sign_flip_p": 0.595703125,
+      "p_holm": 1.0
+    },
+    "verdict": "null"
+  },
+  "runtime_s": 1310.0,
+  "python": "3.14.6",
+  "numpy": "2.5.3"
+}

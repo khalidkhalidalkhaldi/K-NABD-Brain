@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متابعة التجربة حياً</title>
+<!-- عارض محلي لسجل تجربة جارية: python -m http.server 8765 --bind 127.0.0.1 من جذر المستودع،
+     ثم http://localhost:8765/tools/live.html?log=phase17_run.log — يقرأ السجل كل 5 ثوانٍ، ولا يرسل شيئاً لأي مكان. -->
+<style>
+  :root { --bg:#f6f5f1; --fg:#1d1d1b; --muted:#6b6a64; --card:#ffffff; --line:#e3e1da; --accent:#2f6f4f; --bar:#e8e6df; --warn:#a33a2a; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#151514; --fg:#ecebe6; --muted:#a3a29b; --card:#1f1f1d; --line:#33332f; --accent:#72c193; --bar:#2a2a27; --warn:#e07a68; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Segoe UI", Tahoma, sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 20px 16px 40px; }
+  h1 { font-size: 22px; margin: 0; }
+  h2 { font-size: 16px; margin: 0 0 10px; }
+  .sub { color: var(--muted); font-size: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-top: 14px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .big { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .bar { height: 12px; background: var(--bar); border-radius: 6px; overflow: hidden; margin-top: 10px; }
+  .bar > div { height: 100%; width: 0; background: var(--accent); transition: width .6s; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  td.n { font-variant-numeric: tabular-nums; }
+  .log { font: 13px/1.55 Consolas, "Courier New", monospace; max-height: 300px; overflow: auto; white-space: pre-wrap; }
+  .log div { unicode-bidi: plaintext; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); margin-inline-end: 6px; }
+  .dot.off { background: var(--warn); }
+  .note { color: var(--muted); font-size: 13px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="row">
+    <h1 id="title">متابعة التجربة حياً</h1>
+    <span class="sub"><span id="dot" class="dot"></span><span id="status">يتصل…</span></span>
+  </div>
+  <div class="sub" id="file"></div>
+
+  <section class="card">
+    <div class="row">
+      <div><div class="sub">التشغيلات المكتملة</div><div class="big" id="progress">—</div></div>
+      <div><div class="sub">الوقت المنقضي</div><div class="big" id="elapsed">—</div></div>
+      <div><div class="sub">المتبقي تقريباً</div><div class="big" id="eta">—</div></div>
+    </div>
+    <div class="bar"><div id="fill"></div></div>
+    <div class="note" id="state"></div>
+  </section>
+
+  <section class="card">
+    <h2>متوسط الدقة حتى الآن لكل شرط</h2>
+    <table><thead><tr><th>الشرط</th><th>المكتمل</th><th>متوسط الدقة</th><th>النوم</th></tr></thead><tbody id="conds"></tbody></table>
+    <div class="note">أرقام وصفية أثناء التشغيل فقط؛ الحكم بعد التحليل المسجّل مسبقاً حين تكتمل كل البذور.</div>
+  </section>
+
+  <section class="card">
+    <h2>آخر التشغيلات</h2>
+    <table><thead><tr><th>#</th><th>الشرط</th><th>البذرة</th><th>الدقة</th></tr></thead><tbody id="recent"></tbody></table>
+  </section>
+
+  <section class="card">
+    <h2>السجل الخام</h2>
+    <div class="log" id="raw"></div>
+  </section>
+</main>
+<script>
+const NAMES = {
+  ours_labels: "بالتسميات (مرجع)", ours_activity: "بلا تسميات (الأنشط)", act_top: "الأنشط",
+  act_top_split: "الأنشط مقسوم (نوم مساوٍ)", act_disc: "الأكثر تمييزاً", act_disc_split: "الأكثر تمييزاً مقسوم",
+  ewc: "EWC", replay60: "إعادة العينات (60)", no_sleep: "بلا نوم", ours: "نظامنا",
+  replay200: "إعادة العينات (200)", replay400: "إعادة العينات (كل الـ 400)",
+};
+const params = new URLSearchParams(location.search);
+const requested = params.get("log") || "auto";    // auto = السجل المذكور في experiments/output/current_run.txt
+let log = requested;
+function showName() {
+  const phase = (log.match(/phase(\d+)/) || [])[1];
+  const tuning = log.includes("tune") ? " (ضبط على بذور التطوير)" : "";
+  document.getElementById("title").textContent = phase ? `المرحلة ${phase}${tuning} — متابعة حية` : "متابعة التجربة حياً";
+  document.getElementById("file").textContent = `السجل: experiments/output/${log} · يتحدّث كل 5 ثوانٍ`
+    + (requested === "auto" ? " · ينتقل وحده للمرحلة الجارية" : "");
+}
+
+const RUN = /✓ \[(\d+)\/(\d+)\]\s+(.+?)\s+بذرة (\d+): دقة\s+([\d.]+)%(?:\s+\(نوم (\d+) ms\))?\s+\((\d+)s\)/;
+const fmt = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+  return h ? `${h} س ${m} د` : `${m} د`; };
+const label = c => NAMES[c] || c;
+const cell = (tr, text, cls) => { const td = document.createElement("td"); td.textContent = text; if (cls) td.className = cls; tr.appendChild(td); };
+
+function render(text) {
+  const lines = text.split(/\r?\n/).filter(l => l.trim());
+  const head = lines.find(l => l.includes("تشغيل، المنجز"));
+  const runs = lines.map(l => l.match(RUN)).filter(Boolean).map(m => ({
+    i: +m[1], n: +m[2], cond: m[3].trim().split(/\s+/).pop(), full: m[3].trim(), seed: +m[4], acc: +m[5],
+    sleep: m[6] ? +m[6] : null, t: +m[7] }));
+  const todo = runs.length ? runs[0].n : head ? +(head.match(/الباقي (\d+)/) || [0, 0])[1] : 0;
+  const done = runs.length;
+  document.getElementById("progress").textContent = todo ? `${done} من ${todo}` : "—";
+  document.getElementById("fill").style.width = todo ? `${(100 * done / todo).toFixed(1)}%` : "0";
+  const last = runs[runs.length - 1];
+  document.getElementById("elapsed").textContent = last ? fmt(last.t) : "—";
+  document.getElementById("eta").textContent = last && done < todo ? fmt(last.t / done * (todo - done)) : done && done === todo ? "انتهى" : "—";
+  const failed = lines.some(l => /Traceback|Error/.test(l));
+  const finished = lines.some(l => l.includes("النتائج في"));
+  document.getElementById("state").textContent = failed ? "⚠ ظهر خطأ في السجل — انظر السجل الخام."
+    : finished ? "اكتمل التشغيل وطُبع التحليل في آخر السجل."
+    : done ? "يعمل… التشغيلات تكتمل على دفعات (12 بالتوازي)، فقد تمرّ دقائق بلا جديد."
+    : "يعمل… أول دفعة تحتاج قرابة 15–30 دقيقة قبل أن يظهر أي رقم.";
+
+  const groups = {};
+  for (const r of runs) (groups[r.full] ||= []).push(r);
+  const conds = document.getElementById("conds"); conds.replaceChildren();
+  for (const [k, rs] of Object.entries(groups)) {
+    const tr = document.createElement("tr");
+    const mean = rs.reduce((a, r) => a + r.acc, 0) / rs.length;
+    cell(tr, k.split(/\s+/).map(label).join(" / ")); cell(tr, rs.length, "n"); cell(tr, `${mean.toFixed(1)}%`, "n");
+    cell(tr, rs[0].sleep ? `${(rs[0].sleep / 1000).toFixed(2)} ث` : "—", "n");
+    conds.appendChild(tr);
+  }
+  const recent = document.getElementById("recent"); recent.replaceChildren();
+  for (const r of runs.slice(-10).reverse()) {
+    const tr = document.createElement("tr");
+    cell(tr, r.i, "n"); cell(tr, r.full.split(/\s+/).map(label).join(" / ")); cell(tr, r.seed, "n"); cell(tr, `${r.acc.toFixed(1)}%`, "n");
+    recent.appendChild(tr);
+  }
+  const raw = document.getElementById("raw"); raw.replaceChildren();
+  for (const l of lines.slice(-40)) { const d = document.createElement("div"); d.textContent = l; raw.appendChild(d); }
+  raw.scrollTop = raw.scrollHeight;
+}
+
+async function tick() {
+  const dot = document.getElementById("dot"), status = document.getElementById("status");
+  try {
+    if (requested === "auto") {
+      const p = await fetch(`../experiments/output/current_run.txt?t=${Date.now()}`, { cache: "no-store" });
+      if (p.ok) log = (await p.text()).trim() || log;
+    }
+    showName();
+    const r = await fetch(`../experiments/output/${encodeURIComponent(log)}?t=${Date.now()}`, { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    render(await r.text());
+    dot.classList.remove("off");
+    status.textContent = `آخر تحديث ${new Date().toLocaleTimeString("ar-SA")}`;
+  } catch (e) {
+    dot.classList.add("off");
+    status.textContent = "تعذّر قراءة السجل";
+  }
+}
+tick();
+setInterval(tick, 5000);
+</script>
+</body>
+</html>

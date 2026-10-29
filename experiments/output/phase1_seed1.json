@@ -1,0 +1,46 @@
+{
+  "experiment": "phase1_stability_and_stdp",
+  "seed": 1,
+  "steps_ms": 5000,
+  "input": {
+    "ext_rate_hz": 800.0,
+    "ext_amp_mv": 0.8
+  },
+  "network": {
+    "n_exc": 80,
+    "n_inh": 20,
+    "synapses": 1003,
+    "ee_synapses": 650
+  },
+  "lif": {
+    "dt": 1.0,
+    "tau_m": 20.0,
+    "v_rest": -65.0,
+    "v_th": -50.0,
+    "v_reset": -65.0,
+    "v_min": -80.0,
+    "t_ref": 2.0
+  },
+  "stdp": {
+    "a_plus": 0.01,
+    "a_minus": 0.012,
+    "tau_plus": 20.0,
+    "tau_minus": 20.0,
+    "a3_plus": 0.0,
+    "tau_y": 114.0,
+    "w_max": 2.0,
+    "dt": 1.0,
+    "tau_elig": 1000.0,
+    "lr_dopamine": 0.01,
+    "target_rate_hz": 0.0,
+    "tau_homeo": 1000.0
+  },
+  "rate_exc_hz": 11.268,
+  "rate_inh_hz": 10.74,
+  "mean_ee_weight_before_mv": 0.49285,
+  "mean_ee_weight_after_mv": 0.4824,
+  "dale_principle_holds": true,
+  "runtime_s": 1.577,
+  "python": "3.14.6",
+  "numpy": "2.5.3"
+}
