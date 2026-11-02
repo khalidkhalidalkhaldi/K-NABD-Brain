@@ -5,6 +5,10 @@ Code, pre-registrations and raw run logs for the paper
 by Khalid Khalid (King Faisal University). Preprint on Zenodo: **https://doi.org/10.5281/zenodo.23779408** (all versions; v1 is
 10.5281/zenodo.23779409, CC BY 4.0). A copy of the paper is in [`paper/paper.pdf`](paper/paper.pdf).
 
+**Want to learn from it, not just read it?** See [`LEARN.md`](LEARN.md) (Arabic + English): five short lessons in a notebook
+([`learn/K-NABD_lessons.ipynb`](learn/K-NABD_lessons.ipynb)) that run in a few minutes, need no dataset, and end with the model explaining
+why it knows what it knows. It is an educational simulator, not a product.
+
 **How to cite**
 
 > Khalid, K. (2026). *Data-Free Continual Learning in a Spiking Network via Targeted Sleep Consolidation and Protection-Aware Normalization:
@@ -80,7 +84,9 @@ The author used an AI research assistant (Claude, Anthropic) throughout this wor
 manuscript. The author defined the research vision, set the questions, made all decisions, reviewed the results, and takes full responsibility for them.
 
 ## Licence
-No licence has been chosen yet. Until the author adds one, all rights are reserved.
+- **Code** (`nabd/`, `experiments/`, `tests/`, `tools/`, `learn/`, `legacy/`): MIT, see [`LICENSE`](LICENSE).
+- **Paper and documents** (`paper/`, `docs/`, `LEARN.md`): CC BY 4.0, the same licence as the Zenodo preprint. Please cite the paper.
+- Datasets are not included and keep their own licences (MNIST; Fashion-MNIST is MIT).
 
 ---
 
