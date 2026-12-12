@@ -1,0 +1,685 @@
+{
+  "experiment": "strong_p3",
+  "prereg": "docs/STRONG_P3_PREREG.md",
+  "log": "strong_p3_dc_confirm_shard*.jsonl",
+  "seeds": [
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409,
+    410,
+    411,
+    412,
+    413,
+    414,
+    415,
+    416,
+    417,
+    418,
+    419,
+    420
+  ],
+  "python": "3.14.6",
+  "numpy": "2.5.5",
+  "summary": {
+    "fashion/dc_grow": {
+      "n": 20,
+      "params": {
+        "N": 80,
+        "n_new": 80,
+        "train_per_class": 2000
+      },
+      "acc_all_final_mean": 0.48287,
+      "acc_ncm_all_mean": 0.6279349999999999,
+      "acc_ncm10_mean": 0.561875,
+      "acc_01_final_mean": 0.607675,
+      "acc_01_after_1_mean": 0.947525,
+      "pixel_acc_all_mean": 0.6650499999999999,
+      "pixel_ncm10_mean": 0.6457900000000001,
+      "committed_share_mean": 0.0,
+      "stored_raw_images_mean": 0.0,
+      "presentations_mean": 20000.0,
+      "acc_all_final_sd": 0.03592528943589225,
+      "per_task_final_mean": [
+        0.607675,
+        0.794825,
+        0.9806750000000001,
+        0.9977999999999998,
+        0.9853250000000001
+      ],
+      "acc10_per_class_mean": [
+        0.48985,
+        0.6335999999999999,
+        0.30225,
+        0.5069500000000001,
+        0.36425,
+        0.46685,
+        0.04290000000000001,
+        0.9259000000000001,
+        0.55995,
+        0.5361999999999999
+      ],
+      "retention_lesson1_mean": 0.5617249999999999,
+      "cells_alive_mean": 400.0,
+      "growth_events_mean": 4.0
+    },
+    "fashion/dc_joint": {
+      "n": 5,
+      "params": {
+        "N": 400,
+        "train_per_class": 2000
+      },
+      "acc_all_final_mean": 0.7145399999999998,
+      "acc_ncm_all_mean": 0.7204400000000001,
+      "acc_ncm10_mean": 0.62668,
+      "acc_01_final_mean": 0.9666,
+      "pixel_acc_all_mean": 0.66498,
+      "pixel_ncm10_mean": 0.6370600000000001,
+      "committed_share_mean": 0.0,
+      "stored_raw_images_mean": 0.0,
+      "presentations_mean": 20000.0,
+      "acc_all_final_sd": 0.014014385466369897,
+      "per_task_final_mean": [
+        0.9666,
+        0.9631000000000001,
+        0.9954000000000001,
+        0.9979999999999999,
+        0.9902999999999998
+      ],
+      "acc10_per_class_mean": [
+        0.7868,
+        0.9198000000000001,
+        0.5593999999999999,
+        0.8436,
+        0.6210000000000001,
+        0.4244,
+        0.4032,
+        0.7852,
+        0.9036,
+        0.8984
+      ],
+      "retention_lesson1_mean": 0.8533000000000002,
+      "cells_alive_mean": 400.0,
+      "growth_events_mean": 0.0
+    },
+    "fashion/dc_ours": {
+      "n": 20,
+      "params": {
+        "N": 80,
+        "audit": true,
+        "audit_draws": 10,
+        "audit_images": 300,
+        "max_committed": 0.3,
+        "n_new": 80,
+        "tag_full": 0.1,
+        "train_per_class": 2000
+      },
+      "acc_all_final_mean": 0.4825549999999999,
+      "acc_ncm_all_mean": 0.6203150000000001,
+      "acc_ncm10_mean": 0.53401,
+      "acc_01_final_mean": 0.751025,
+      "acc_01_after_1_mean": 0.947525,
+      "pixel_acc_all_mean": 0.6650499999999999,
+      "pixel_ncm10_mean": 0.6457900000000001,
+      "committed_share_mean": 0.6031739118543067,
+      "stored_raw_images_mean": 0.0,
+      "presentations_mean": 20000.0,
+      "acc_all_final_sd": 0.03510116919630125,
+      "per_task_final_mean": [
+        0.751025,
+        0.7198,
+        0.977675,
+        0.9969250000000001,
+        0.9795749999999999
+      ],
+      "acc10_per_class_mean": [
+        0.9090999999999999,
+        0.6119999999999999,
+        0.16985,
+        0.36065,
+        0.3523,
+        0.46735,
+        0.12255,
+        0.9297000000000001,
+        0.49485,
+        0.4072
+      ],
+      "retention_lesson1_mean": 0.7605500000000001,
+      "cells_alive_mean": 400.0,
+      "growth_events_mean": 4.0
+    },
+    "fashion/dc_replay": {
+      "n": 20,
+      "params": {
+        "N": 400,
+        "buffer": 200,
+        "train_per_class": 2000
+      },
+      "acc_all_final_mean": 0.6631750000000001,
+      "acc_ncm_all_mean": 0.6810499999999999,
+      "acc_ncm10_mean": 0.604935,
+      "acc_01_final_mean": 0.9419749999999999,
+      "acc_01_after_1_mean": 0.967725,
+      "pixel_acc_all_mean": 0.6650499999999999,
+      "pixel_ncm10_mean": 0.6457900000000001,
+      "committed_share_mean": 0.0,
+      "stored_raw_images_mean": 200.0,
+      "presentations_mean": 36000.0,
+      "acc_all_final_sd": 0.014400105080025961,
+      "per_task_final_mean": [
+        0.9419749999999999,
+        0.9486999999999999,
+        0.9870750000000001,
+        0.99635,
+        0.9863999999999999
+      ],
+      "acc10_per_class_mean": [
+        0.75675,
+        0.9108499999999999,
+        0.5209,
+        0.7899499999999999,
+        0.5378999999999999,
+        0.39529999999999993,
+        0.33455,
+        0.8586500000000001,
+        0.7369000000000001,
+        0.79
+      ],
+      "retention_lesson1_mean": 0.8338000000000001,
+      "cells_alive_mean": 400.0,
+      "growth_events_mean": 0.0
+    },
+    "fashion/dc_seq": {
+      "n": 20,
+      "params": {
+        "N": 400,
+        "train_per_class": 2000
+      },
+      "acc_all_final_mean": 0.46204999999999996,
+      "acc_ncm_all_mean": 0.5803600000000002,
+      "acc_ncm10_mean": 0.51573,
+      "acc_01_final_mean": 0.63385,
+      "acc_01_after_1_mean": 0.967725,
+      "pixel_acc_all_mean": 0.6650499999999999,
+      "pixel_ncm10_mean": 0.6457900000000001,
+      "committed_share_mean": 0.0,
+      "stored_raw_images_mean": 0.0,
+      "presentations_mean": 20000.0,
+      "acc_all_final_sd": 0.027647603874477084,
+      "per_task_final_mean": [
+        0.63385,
+        0.818375,
+        0.9458500000000001,
+        0.9882499999999999,
+        0.9856999999999999
+      ],
+      "acc10_per_class_mean": [
+        0.4899,
+        0.47685000000000005,
+        0.36330000000000007,
+        0.5843499999999999,
+        0.27805,
+        0.21985000000000005,
+        0.15635,
+        0.9012500000000001,
+        0.5791999999999999,
+        0.5714000000000001
+      ],
+      "retention_lesson1_mean": 0.483375,
+      "cells_alive_mean": 400.0,
+      "growth_events_mean": 0.0
+    },
+    "mnist/dc_grow": {
+      "n": 20,
+      "params": {
+        "N": 80,
+        "n_new": 80,
+        "train_per_class": 2000
+      },
+      "acc_all_final_mean": 0.748785,
+      "acc_ncm_all_mean": 0.8117699999999999,
+      "acc_ncm10_mean": 0.6907349999999999,
+      "acc_01_final_mean": 0.99548463356974,
+      "acc_01_after_1_mean": 0.9918439716312056,
+      "pixel_acc_all_mean": 0.8204899999999998,
+      "pixel_ncm10_mean": 0.733125,
+      "committed_share_mean": 0.0,
+      "stored_raw_images_mean": 0.0,
+      "presentations_mean": 20000.0,
+      "acc_all_final_sd": 0.008336683361726318,
+      "per_task_final_mean": [
+        0.99548463356974,
+        0.9493388834476002,
+        0.9673959445037352,
+        0.9933031218529708,
+        0.9449067070095817
+      ],
+      "acc10_per_class_mean": [
+        0.9785714285714284,
+        0.9893392070484579,
+        0.9085755813953489,
+        0.824950495049505,
+        0.680040733197556,
+        0.6422645739910314,
+        0.9560542797494781,
+        0.8624513618677042,
+        0.2787987679671458,
+        0.31749256689791866
+      ],
+      "retention_lesson1_mean": 0.9839553178099434,
+      "cells_alive_mean": 400.0,
+      "growth_events_mean": 4.0
+    },
+    "mnist/dc_joint": {
+      "n": 5,
+      "params": {
+        "N": 400,
+        "train_per_class": 2000
+      },
+      "acc_all_final_mean": 0.89878,
+      "acc_ncm_all_mean": 0.90642,
+      "acc_ncm10_mean": 0.80838,
+      "acc_01_final_mean": 0.9968794326241135,
+      "pixel_acc_all_mean": 0.8205200000000001,
+      "pixel_ncm10_mean": 0.7305400000000001,
+      "committed_share_mean": 0.0,
+      "stored_raw_images_mean": 0.0,
+      "presentations_mean": 20000.0,
+      "acc_all_final_sd": 0.005764286599398041,
+      "per_task_final_mean": [
+        0.9968794326241135,
+        0.9692458374142998,
+        0.9827107790821771,
+        0.9940584088620342,
+        0.9599596570852243
+      ],
+      "acc10_per_class_mean": [
+        0.9573469387755102,
+        0.9903083700440527,
+        0.9151162790697673,
+        0.8912871287128713,
+        0.8236252545824847,
+        0.8641255605381165,
+        0.9597077244258874,
+        0.8762645914396888,
+        0.8457905544147846,
+        0.8497522299306244
+      ],
+      "retention_lesson1_mean": 0.9738276544097815,
+      "cells_alive_mean": 400.0,
+      "growth_events_mean": 0.0
+    },
+    "mnist/dc_ours": {
+      "n": 20,
+      "params": {
+        "N": 80,
+        "audit": true,
+        "audit_draws": 10,
+        "audit_images": 300,
+        "max_committed": 0.3,
+        "n_new": 80,
+        "tag_full": 0.1,
+        "train_per_class": 2000
+      },
+      "acc_all_final_mean": 0.757655,
+      "acc_ncm_all_mean": 0.8133699999999999,
+      "acc_ncm10_mean": 0.7004199999999999,
+      "acc_01_final_mean": 0.9951300236406618,
+      "acc_01_after_1_mean": 0.9918439716312056,
+      "pixel_acc_all_mean": 0.8204899999999998,
+      "pixel_ncm10_mean": 0.733125,
+      "committed_share_mean": 0.3463155970088228,
+      "stored_raw_images_mean": 0.0,
+      "presentations_mean": 20000.0,
+      "acc_all_final_sd": 0.007648630768417251,
+      "per_task_final_mean": [
+        0.9951300236406618,
+        0.9491185112634672,
+        0.9631003201707579,
+        0.9922960725075528,
+        0.9381744831064045
+      ],
+      "acc10_per_class_mean": [
+        0.9753061224489796,
+        0.9891189427312777,
+        0.9193798449612405,
+        0.8384158415841585,
+        0.6720977596741344,
+        0.6768497757847534,
+        0.955741127348643,
+        0.8657101167315175,
+        0.29774127310061604,
+        0.3401387512388504
+      ],
+      "retention_lesson1_mean": 0.9822125325901286,
+      "cells_alive_mean": 400.0,
+      "growth_events_mean": 4.0
+    },
+    "mnist/dc_replay": {
+      "n": 20,
+      "params": {
+        "N": 400,
+        "buffer": 200,
+        "train_per_class": 2000
+      },
+      "acc_all_final_mean": 0.7506849999999999,
+      "acc_ncm_all_mean": 0.794135,
+      "acc_ncm10_mean": 0.6470850000000001,
+      "acc_01_final_mean": 0.9985106382978726,
+      "acc_01_after_1_mean": 0.9942789598108748,
+      "pixel_acc_all_mean": 0.8204899999999998,
+      "pixel_ncm10_mean": 0.733125,
+      "committed_share_mean": 0.0,
+      "stored_raw_images_mean": 200.0,
+      "presentations_mean": 36000.0,
+      "acc_all_final_sd": 0.008406343156400292,
+      "per_task_final_mean": [
+        0.9985106382978725,
+        0.9627571008814888,
+        0.9734525080042689,
+        0.9881419939577037,
+        0.9409228441754915
+      ],
+      "acc10_per_class_mean": [
+        0.9323979591836735,
+        0.989647577092511,
+        0.8698158914728682,
+        0.8594554455445544,
+        0.6936863543788188,
+        0.6684977578475337,
+        0.8921711899791231,
+        0.7795719844357978,
+        0.3410677618069815,
+        0.43444003964321115
+      ],
+      "retention_lesson1_mean": 0.9610227681380922,
+      "cells_alive_mean": 400.0,
+      "growth_events_mean": 0.0
+    },
+    "mnist/dc_seq": {
+      "n": 20,
+      "params": {
+        "N": 400,
+        "train_per_class": 2000
+      },
+      "acc_all_final_mean": 0.6718200000000001,
+      "acc_ncm_all_mean": 0.7488599999999999,
+      "acc_ncm10_mean": 0.599085,
+      "acc_01_final_mean": 0.997683215130024,
+      "acc_01_after_1_mean": 0.9942789598108748,
+      "pixel_acc_all_mean": 0.8204899999999998,
+      "pixel_ncm10_mean": 0.733125,
+      "committed_share_mean": 0.0,
+      "stored_raw_images_mean": 0.0,
+      "presentations_mean": 20000.0,
+      "acc_all_final_sd": 0.008059619946635859,
+      "per_task_final_mean": [
+        0.9976832151300237,
+        0.9630019588638593,
+        0.9842849519743867,
+        0.9861530715005034,
+        0.9551185073121532
+      ],
+      "acc10_per_class_mean": [
+        0.9634183673469385,
+        0.988986784140969,
+        0.7137596899224806,
+        0.83990099009901,
+        0.5991853360488798,
+        0.5257847533632287,
+        0.7706680584551148,
+        0.8046206225680935,
+        0.16216632443531825,
+        0.2833002973240833
+      ],
+      "retention_lesson1_mean": 0.976202575743954,
+      "cells_alive_mean": 400.0,
+      "growth_events_mean": 0.0
+    }
+  },
+  "families": {
+    "P_mnist": {
+      "P1 ours>seq (mnist)": {
+        "dataset": "mnist",
+        "a": "dc_ours",
+        "b": "dc_seq",
+        "metric": "acc_all_final",
+        "n": 20,
+        "mean_diff": 0.085835,
+        "t": 39.49263030051874,
+        "df": 19,
+        "p": 0.0,
+        "ci95": [
+          0.08128593050670324,
+          0.09038406949329675
+        ],
+        "dz": 8.830820596222784,
+        "sign_flip_p": 1.9073486328125e-06,
+        "same_direction": 20,
+        "n_seeds": 20,
+        "a_mean": 0.757655,
+        "b_mean": 0.6718200000000001,
+        "p_holm": 0.0,
+        "confirmed": true
+      },
+      "P2 ours>grow (mnist)": {
+        "dataset": "mnist",
+        "a": "dc_ours",
+        "b": "dc_grow",
+        "metric": "acc_all_final",
+        "n": 20,
+        "mean_diff": 0.008870000000000012,
+        "t": 5.725428546135373,
+        "df": 19,
+        "p": 1.615792985787401e-05,
+        "ci95": [
+          0.005627426415681508,
+          0.012112573584318515
+        ],
+        "dz": 1.2802447429476485,
+        "sign_flip_p": 4.57763671875e-05,
+        "same_direction": 18,
+        "n_seeds": 20,
+        "a_mean": 0.757655,
+        "b_mean": 0.748785,
+        "p_holm": 3.231585971574802e-05,
+        "confirmed": true
+      },
+      "P3 ours>replay (mnist)": {
+        "dataset": "mnist",
+        "a": "dc_ours",
+        "b": "dc_replay",
+        "metric": "acc_all_final",
+        "n": 20,
+        "mean_diff": 0.006970000000000009,
+        "t": 3.018355202582162,
+        "df": 19,
+        "p": 0.007068348529666313,
+        "ci95": [
+          0.0021367790302659886,
+          0.011803220969734029
+        ],
+        "dz": 0.6749247413213862,
+        "sign_flip_p": 0.0079803466796875,
+        "same_direction": 14,
+        "n_seeds": 20,
+        "a_mean": 0.757655,
+        "b_mean": 0.7506849999999999,
+        "p_holm": 0.007068348529666313,
+        "confirmed": false
+      }
+    },
+    "P_fashion": {
+      "P1 ours>seq (fashion)": {
+        "dataset": "fashion",
+        "a": "dc_ours",
+        "b": "dc_seq",
+        "metric": "acc_all_final",
+        "n": 20,
+        "mean_diff": 0.02050499999999999,
+        "t": 2.517261749972492,
+        "df": 19,
+        "p": 0.02096268724661776,
+        "ci95": [
+          0.003455736753493664,
+          0.03755426324650631
+        ],
+        "dz": 0.5628768390098571,
+        "sign_flip_p": 0.021060943603515625,
+        "same_direction": 14,
+        "n_seeds": 20,
+        "a_mean": 0.48255499999999996,
+        "b_mean": 0.46205000000000007,
+        "p_holm": 0.04192537449323552,
+        "confirmed": false
+      },
+      "P2 ours>grow (fashion)": {
+        "dataset": "fashion",
+        "a": "dc_ours",
+        "b": "dc_grow",
+        "metric": "acc_all_final",
+        "n": 20,
+        "mean_diff": -0.00031500000000000695,
+        "t": -0.02813381164022463,
+        "df": 19,
+        "p": 0.9778488354802861,
+        "ci95": [
+          -0.023749527307205847,
+          0.023119527307205835
+        ],
+        "dz": -0.006290911529371713,
+        "sign_flip_p": 0.9778919219970703,
+        "same_direction": 10,
+        "n_seeds": 20,
+        "a_mean": 0.48255499999999996,
+        "b_mean": 0.48287,
+        "p_holm": 0.9778488354802861,
+        "confirmed": false
+      },
+      "P3 ours>replay (fashion)": {
+        "dataset": "fashion",
+        "a": "dc_ours",
+        "b": "dc_replay",
+        "metric": "acc_all_final",
+        "n": 20,
+        "mean_diff": -0.18061999999999995,
+        "t": -21.920495938509802,
+        "df": 19,
+        "p": 5.995204332975845e-15,
+        "ci95": [
+          -0.19786605162983945,
+          -0.16337394837016045
+        ],
+        "dz": -4.901571901901596,
+        "sign_flip_p": 1.9073486328125e-06,
+        "same_direction": 0,
+        "n_seeds": 20,
+        "a_mean": 0.48255499999999996,
+        "b_mean": 0.6631750000000001,
+        "p_holm": 1.7985612998927536e-14,
+        "confirmed": false
+      }
+    },
+    "A_mnist": {
+      "A1 named>random (mnist)": {
+        "dataset": "mnist",
+        "a": "dc_ours",
+        "b": "audit",
+        "metric": "audit",
+        "n": 20,
+        "mean_diff": 0.69459,
+        "t": 121.96041940682758,
+        "df": 19,
+        "p": 0.0,
+        "ci95": [
+          0.6826697919109971,
+          0.706510208089003
+        ],
+        "dz": 27.271178835805102,
+        "sign_flip_p": 1.9073486328125e-06,
+        "same_direction": 20,
+        "n_seeds": 20,
+        "a_mean": 0.7030000000000001,
+        "b_mean": 0.008409999999999992,
+        "p_holm": 0.0,
+        "confirmed": true
+      },
+      "A2 named>other-lesson (mnist)": {
+        "dataset": "mnist",
+        "a": "dc_ours",
+        "b": "audit_other",
+        "metric": "audit_other",
+        "n": 20,
+        "mean_diff": 0.7271583333333332,
+        "t": 125.99077243455378,
+        "df": 19,
+        "p": 0.0,
+        "ci95": [
+          0.7150784019731163,
+          0.7392382646935501
+        ],
+        "dz": 28.172393170136893,
+        "sign_flip_p": 1.9073486328125e-06,
+        "same_direction": 20,
+        "n_seeds": 20,
+        "a_mean": 0.7030000000000001,
+        "b_mean": -0.02415833333333334,
+        "p_holm": 0.0,
+        "confirmed": true
+      }
+    },
+    "A_fashion": {
+      "A1 named>random (fashion)": {
+        "dataset": "fashion",
+        "a": "dc_ours",
+        "b": "audit",
+        "metric": "audit",
+        "n": 20,
+        "mean_diff": 0.23842000000000002,
+        "t": 28.019461423060424,
+        "df": 19,
+        "p": 0.0,
+        "ci95": [
+          0.22061027883807477,
+          0.2562297211619253
+        ],
+        "dz": 6.26534204348961,
+        "sign_flip_p": 1.9073486328125e-06,
+        "same_direction": 20,
+        "n_seeds": 20,
+        "a_mean": 0.2444,
+        "b_mean": 0.0059799999999999975,
+        "p_holm": 0.0,
+        "confirmed": true
+      },
+      "A2 named>other-lesson (fashion)": {
+        "dataset": "fashion",
+        "a": "dc_ours",
+        "b": "audit_other",
+        "metric": "audit_other",
+        "n": 20,
+        "mean_diff": 0.270725,
+        "t": 26.080900860784407,
+        "df": 19,
+        "p": 2.220446049250313e-16,
+        "ci95": [
+          0.24899898907137882,
+          0.2924510109286212
+        ],
+        "dz": 5.831866723914671,
+        "sign_flip_p": 1.9073486328125e-06,
+        "same_direction": 20,
+        "n_seeds": 20,
+        "a_mean": 0.2444,
+        "b_mean": -0.026325000000000005,
+        "p_holm": 2.220446049250313e-16,
+        "confirmed": true
+      }
+    }
+  }
+}

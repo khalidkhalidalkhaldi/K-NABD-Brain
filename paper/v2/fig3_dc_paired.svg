@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" font-family="Times New Roman, serif" font-size="12">
+<line x1="290.9" x2="290.9" y1="20" y2="270" stroke="#e2e2e2"/>
+<text x="290.9" y="286" text-anchor="middle">-30</text>
+<line x1="372.7" x2="372.7" y1="20" y2="270" stroke="#e2e2e2"/>
+<text x="372.7" y="286" text-anchor="middle">-20</text>
+<line x1="454.5" x2="454.5" y1="20" y2="270" stroke="#e2e2e2"/>
+<text x="454.5" y="286" text-anchor="middle">-10</text>
+<line x1="536.4" x2="536.4" y1="20" y2="270" stroke="#000"/>
+<text x="536.4" y="286" text-anchor="middle">+0</text>
+<line x1="618.2" x2="618.2" y1="20" y2="270" stroke="#e2e2e2"/>
+<text x="618.2" y="286" text-anchor="middle">+10</text>
+<line x1="700.0" x2="700.0" y1="20" y2="270" stroke="#e2e2e2"/>
+<text x="700.0" y="286" text-anchor="middle">+20</text>
+<text x="485.0" y="304" text-anchor="middle">Paired difference in 10-class accuracy (points, one dot per seed, seeds 401–420)</text>
+<text x="240" y="44" text-anchor="end">MNIST: ours − sequential (400)</text>
+<circle cx="606.0" cy="40" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="610.4" cy="40" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="616.1" cy="40" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="602.0" cy="40" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="600.8" cy="40" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="621.2" cy="40" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="608.8" cy="40" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="598.6" cy="40" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="596.8" cy="40" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="610.5" cy="40" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="612.5" cy="40" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="595.0" cy="40" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="609.0" cy="40" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="615.2" cy="40" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="598.1" cy="40" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="615.5" cy="40" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="616.1" cy="40" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="599.0" cy="40" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="597.6" cy="40" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="602.6" cy="40" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<line x1="606.6" x2="606.6" y1="30" y2="50" stroke="#000" stroke-width="2"/>
+<text x="612.6" y="32" font-size="10">mean +8.6 (20/20 &gt; 0)</text>
+<text x="240" y="84" text-anchor="end">MNIST: ours − growth only</text>
+<circle cx="540.8" cy="80" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="544.1" cy="80" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="549.5" cy="80" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="532.3" cy="80" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="542.9" cy="80" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="550.1" cy="80" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="545.7" cy="80" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="547.4" cy="80" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="537.0" cy="80" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="548.0" cy="80" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="539.9" cy="80" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="536.0" cy="80" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="551.3" cy="80" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="546.6" cy="80" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="537.7" cy="80" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="539.6" cy="80" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="552.5" cy="80" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="548.7" cy="80" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="539.4" cy="80" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="543.2" cy="80" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<line x1="543.6" x2="543.6" y1="70" y2="90" stroke="#000" stroke-width="2"/>
+<text x="549.6" y="72" font-size="10">mean +0.9 (18/20 &gt; 0)</text>
+<text x="240" y="124" text-anchor="end">MNIST: ours − replay, 200 images</text>
+<circle cx="540.0" cy="120" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="536.4" cy="120" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="554.0" cy="120" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="527.0" cy="120" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="534.3" cy="120" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="553.4" cy="120" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="556.3" cy="120" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="545.1" cy="120" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="540.2" cy="120" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="548.7" cy="120" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="546.8" cy="120" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="536.0" cy="120" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="546.7" cy="120" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="547.9" cy="120" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="524.7" cy="120" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="546.5" cy="120" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="536.9" cy="120" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="542.2" cy="120" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="536.0" cy="120" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="542.3" cy="120" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<line x1="542.1" x2="542.1" y1="110" y2="130" stroke="#000" stroke-width="2"/>
+<text x="548.1" y="112" font-size="10">mean +0.7 (14/20 &gt; 0)</text>
+<text x="240" y="164" text-anchor="end">Fashion-MNIST: ours − sequential (400)</text>
+<circle cx="534.5" cy="160" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="598.3" cy="160" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="537.9" cy="160" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="578.0" cy="160" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="600.4" cy="160" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="530.8" cy="160" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="572.3" cy="160" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="542.6" cy="160" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="539.6" cy="160" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="496.5" cy="160" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="549.2" cy="160" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="599.0" cy="160" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="530.5" cy="160" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="594.6" cy="160" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="524.9" cy="160" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="524.0" cy="160" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="579.2" cy="160" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="537.7" cy="160" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="550.8" cy="160" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="542.1" cy="160" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<line x1="553.1" x2="553.1" y1="150" y2="170" stroke="#000" stroke-width="2"/>
+<text x="559.1" y="152" font-size="10">mean +2.1 (14/20 &gt; 0)</text>
+<text x="240" y="204" text-anchor="end">Fashion-MNIST: ours − growth only</text>
+<circle cx="610.4" cy="200" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="585.7" cy="200" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="544.8" cy="200" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="546.5" cy="200" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="598.9" cy="200" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="515.5" cy="200" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="547.2" cy="200" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="489.8" cy="200" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="486.2" cy="200" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="510.3" cy="200" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="595.4" cy="200" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="554.4" cy="200" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="572.6" cy="200" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="524.6" cy="200" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="496.8" cy="200" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="494.1" cy="200" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="554.9" cy="200" r="4" fill="#1f4e9c" fill-opacity="0.75"/>
+<circle cx="497.5" cy="200" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="515.7" cy="200" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="480.8" cy="200" r="4" fill="#b22" fill-opacity="0.75"/>
+<line x1="536.1" x2="536.1" y1="190" y2="210" stroke="#000" stroke-width="2"/>
+<text x="542.1" y="192" font-size="10">mean -0.0 (10/20 &gt; 0)</text>
+<text x="240" y="244" text-anchor="end">Fashion-MNIST: ours − replay, 200 images</text>
+<circle cx="408.8" cy="240" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="410.4" cy="240" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="387.5" cy="240" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="383.0" cy="240" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="463.0" cy="240" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="369.0" cy="240" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="406.7" cy="240" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="362.9" cy="240" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="359.6" cy="240" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="376.6" cy="240" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="409.4" cy="240" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="426.6" cy="240" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="394.7" cy="240" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="413.6" cy="240" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="325.0" cy="240" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="359.7" cy="240" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="398.7" cy="240" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="369.9" cy="240" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="365.1" cy="240" r="4" fill="#b22" fill-opacity="0.75"/>
+<circle cx="381.5" cy="240" r="4" fill="#b22" fill-opacity="0.75"/>
+<line x1="388.6" x2="388.6" y1="230" y2="250" stroke="#000" stroke-width="2"/>
+<text x="394.6" y="232" font-size="10">mean -18.1 (0/20 &gt; 0)</text>
+</svg>
