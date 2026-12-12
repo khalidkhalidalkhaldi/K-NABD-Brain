@@ -4,7 +4,7 @@ Code, pre-registrations and raw run logs for the paper
 **“Data-Free Continual Learning in a Spiking Network via Targeted Sleep Consolidation and Protection-Aware Normalization: A Pre-registered Evaluation”**
 by Khalid Khalid Alkhaldi (Applied College, King Faisal University; [ORCID 0009-0001-7540-4048](https://orcid.org/0009-0001-7540-4048)).
 Preprint on Zenodo: **https://doi.org/10.5281/zenodo.23779408** (always the latest version, CC BY 4.0).
-**Version 2** (December 2026) is in [`paper/v2/paper.pdf`](paper/v2/paper.pdf); version 1 (10.5281/zenodo.23779409) is in [`paper/paper.pdf`](paper/paper.pdf).
+**Version 2** (December 2026, [10.5281/zenodo.25127869](https://doi.org/10.5281/zenodo.25127869)) is in [`paper/v2/paper.pdf`](paper/v2/paper.pdf); version 1 (10.5281/zenodo.23779409) is in [`paper/paper.pdf`](paper/paper.pdf).
 
 **Want to learn from it, not just read it?** See [`LEARN.md`](LEARN.md) (Arabic + English): five short lessons in a notebook
 ([`learn/K-NABD_lessons.ipynb`](learn/K-NABD_lessons.ipynb)) that run in a few minutes, need no dataset, and end with the model explaining
