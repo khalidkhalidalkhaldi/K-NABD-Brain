@@ -1,0 +1,6 @@
+# Binary files: no line-ending conversion
+*.pdf binary
+*.npz binary
+*.png binary
+*.jpg binary
+*.gz binary

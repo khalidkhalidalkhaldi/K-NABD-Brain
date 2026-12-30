@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بث حي — تجربة الصيانة التنبّؤية (النبض الخالد)</title>
+<!-- عارض محلي: python -m http.server 8787 --bind 127.0.0.1 من جذر مستودع K-NABD، ثم
+     http://localhost:8787/tools/live_pdm.html — يقرأ experiments/output/pdm_progress.json كل ثانيتين، ولا يرسل شيئاً. -->
+<style>
+  :root { --bg:#f6f5f1; --fg:#1d1d1b; --muted:#6b6a64; --card:#fff; --line:#e3e1da; --accent:#2f6f4f; --warn:#a33a2a; --bar:#e8e6df; }
+  @media (prefers-color-scheme: dark){ :root{ --bg:#151514; --fg:#ecebe6; --muted:#a3a29b; --card:#1f1f1d; --line:#33332f; --accent:#72c193; --warn:#e07a68; --bar:#2a2a27; } }
+  *{ box-sizing:border-box; } body{ margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 "Segoe UI",Tahoma,sans-serif; }
+  main{ max-width:860px; margin:0 auto; padding:20px 16px 48px; }
+  h1{ font-size:22px; margin:0; } .sub{ color:var(--muted); font-size:14px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-top:14px; }
+  .row{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  .banner{ background:var(--bar); border:1px dashed var(--warn); color:var(--warn); border-radius:10px; padding:10px 14px; margin-top:14px; font-size:14px; }
+  .banner.good{ border-style:solid; border-color:var(--accent); color:var(--accent); }
+  .prog{ color:var(--muted); font-size:13px; } .prog b{ color:var(--fg); }
+  table{ width:100%; border-collapse:collapse; font-size:15px; } th,td{ text-align:right; padding:8px; border-bottom:1px solid var(--line); }
+  th{ color:var(--muted); font-weight:500; } td.n{ font-variant-numeric:tabular-nums; }
+  .big{ font-size:26px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .dot{ display:inline-block; width:9px; height:9px; border-radius:50%; background:var(--accent); margin-inline-end:6px; }
+  .dot.off{ background:var(--warn); } .acc{ color:var(--accent); font-weight:600; }
+  .curve{ color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums; }
+</style>
+</head>
+<body>
+<main>
+  <div class="row">
+    <h1>تجربة الصيانة التنبّؤية — بث حي</h1>
+    <span class="sub"><span id="dot" class="dot"></span><span id="status">يتصل…</span> · <span id="updated">—</span></span>
+  </div>
+  <div class="row">
+    <div class="sub">النبض الخالد · تعلّم أعطال المحامل صنفاً صنفاً بدون تخزين بيانات</div>
+    <div class="prog" id="prog"></div>
+  </div>
+
+  <div class="banner" id="banner">بانتظار التشغيل…</div>
+
+  <section class="card">
+    <h2 style="margin:0 0 10px; font-size:16px;">النتائج حتى الآن</h2>
+    <table><thead><tr><th>الطريقة</th><th>الدقة النهائية</th><th>منحنى الدقة (بعد كل مهمة)</th><th>خلايا نمت</th><th>خزّن خام</th><th>بذور</th><th>ثوانٍ</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="7" class="sub">بانتظار أول نتيجة…</td></tr></tbody></table>
+    <div class="sub" id="classes" style="margin-top:10px;"></div>
+  </section>
+
+  <section class="card">
+    <div class="sub">الطرق: <b>ours</b> = النبض الخالد (نوم + حماية + نمو) · <b>no_sleep</b> = بلا نوم · <b>ewc</b> = خط مقارنة معروف ·
+    <b>no_protect</b> = حقّنا بلا تطبيع واقٍ (اختبار H2) · <b>replay200</b> = يخزّن ٢٠٠ عيّنة خام (نحن نخزّن صفر).
+    المنحنى يبيّن هل الدقة تصمد كل ما تعلّمنا عطلاً جديداً (مقاومة النسيان). «خزّن خام» = كم عيّنة احتفظت بها الطريقة.</div>
+  </section>
+</main>
+<script>
+  const pct = v => (v==null? "—" : (v*100).toFixed(1)+"%");
+  async function tick(){
+    try{
+      const r = await fetch("../experiments/output/pdm_progress.json?t="+Date.now());
+      if(!r.ok) throw 0;
+      const d = await r.json();
+      const done = d.status==="تم";
+      document.getElementById("status").textContent = done ? "اكتمل" : "يشتغل…";
+      document.getElementById("dot").className = "dot";
+      document.getElementById("updated").textContent = "آخر تحديث " + (d.updated||"");
+      document.getElementById("classes").textContent = "الأصناف: " + (d.classes||[]).join(" · ");
+      // البانر حسب الوضع
+      const bn = document.getElementById("banner");
+      if(d.synthetic === false && d.mode === "confirm"){
+        bn.className = "banner good";
+        bn.innerHTML = "✅ تشغيل <b>تأكيدي</b> على بيانات CWRU <b>الحقيقية</b> — الخطة مسجّلة مسبقاً: <b>osf.io/pqw48</b>. البذور والمنهج مقفلة قبل التشغيل.";
+      } else if(d.synthetic === false && d.mode === "dev"){
+        bn.className = "banner";
+        bn.innerHTML = "🔧 فحص آلة على <b>بذور التطوير</b> ببيانات حقيقية — للتأكد أن التشغيل يعمل، <b>وليس نتيجة علمية</b>.";
+      } else {
+        bn.className = "banner";
+        bn.innerHTML = "⚠️ فحص سباكة على بيانات <b>اصطناعية</b> فقط — <b>ليس نتيجة</b>.";
+      }
+      // تقدّم البذور
+      const pr = document.getElementById("prog");
+      pr.innerHTML = (d.seeds_total!=null) ? `البذور: <b>${d.seeds_done??0}</b> / ${d.seeds_total}` : "";
+      const tb = document.getElementById("rows");
+      if(!d.rows || !d.rows.length){ tb.innerHTML = '<tr><td colspan="7" class="sub">بانتظار أول نتيجة…</td></tr>'; }
+      else{
+        tb.innerHTML = d.rows.map(x =>
+          `<tr><td>${x.method}</td><td class="n acc">${pct(x.acc_all_final)}</td>`+
+          `<td class="n curve">${(x.acc_curve||[]).map(pct).join(" → ")}</td>`+
+          `<td class="n">${x.growth??"—"}</td>`+
+          `<td class="n">${x.stored_raw_images??"—"}</td>`+
+          `<td class="n">${x.n??"—"}</td><td class="n">${x.secs??"—"}</td></tr>`).join("");
+      }
+    }catch(e){
+      document.getElementById("status").textContent = "بانتظار التشغيل…";
+      document.getElementById("dot").className = "dot off";
+    }
+  }
+  tick(); setInterval(tick, 2000);
+</script>
+</body>
+</html>

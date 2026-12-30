@@ -10,6 +10,14 @@ Preprint on Zenodo: **https://doi.org/10.5281/zenodo.23779408** (always the late
 ([`learn/K-NABD_lessons.ipynb`](learn/K-NABD_lessons.ipynb)) that run in a few minutes, need no dataset, and end with the model explaining
 why it knows what it knows. It is an educational simulator, not a product.
 
+**New — a predictive-maintenance application (December 2026).** A separate preregistered study reuses this spiking engine for
+**rehearsal-free, explainable continual bearing-fault diagnosis** on the public CWRU dataset: it learns four fault classes one after another
+while storing **zero** raw samples. Two of three preregistered hypotheses are confirmed — 76.5% final accuracy, beating an adapted EWC baseline
+(+11.3 points) and a 200-sample replay baseline (+24.3 points) while storing none. We do not claim state-of-the-art accuracy or to be "first";
+the contribution is the measured *combination* (spiking + rehearsal-free + by-construction explanation), reported with every null result.
+Preprint: **https://doi.org/10.5281/zenodo.25792702** · preregistration: **https://osf.io/pqw48** · guide:
+[`docs/pdm-cwru.md`](docs/pdm-cwru.md) · interactive demo: [`tools/demo_pdm.html`](tools/demo_pdm.html).
+
 **How to cite**
 
 > Alkhaldi, K. K. (2026). *Data-Free Continual Learning in a Spiking Network via Targeted Sleep Consolidation and Protection-Aware Normalization:
